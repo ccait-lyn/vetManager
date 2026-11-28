@@ -1,3 +1,4 @@
+import java.util.HashSet;
 import java.util.Set;
 
 ////PATIENT INFO
@@ -147,7 +148,8 @@ public class Patient_Info {
                 "Available day must be selected."
             );
         }
-        this.availability = availability;
+        // Store a copy so later changes to the caller's Set do not change this record.
+        this.availability = new HashSet<>(availability);
     }
 
 
@@ -157,6 +159,18 @@ public class Patient_Info {
 
 	public boolean requiresTwoVets(){ //iff surgery or animal  is aggresive 2 vets will be required
 		return (this.visitReason==reasonForVisit.SURGERY)|| (this.behavior == Behavior.Aggresive);
+	}
+
+    public boolean equals(Object obj)
+    {
+		if(this==obj){//if current object is equal to proposed record
+			return true;
+		}
+		if(obj==null|| getClass()!=obj.getClass()){//since this accepts any object make sure its recieving a patient object and isnt null
+			return false;
+		}
+		Patient_Info other  =(Patient_Info) obj;
+		return this.ownerName.equalsIgnoreCase(other.ownerName)&&this.patientName.equalsIgnoreCase(other.patientName);//if this comes back true, that means their name is in the system
 	}
 
     public String toString()
