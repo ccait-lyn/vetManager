@@ -158,5 +158,17 @@ public class Doctor_Info {
 		return speciesMatch && behaviorMatch && available && surgeryMatch&&dentistMatch; //if all is true then returns true for FE
 	}
 
+	// toString(): Method that turns all the attributes of the doctor info into a string. Used to display a doctor's info.
+	public String toString()
+    {
+        return "Name: " + this.doctorName + "\n"
+        + "Species Experience: " + this.speciesExperience + "\n"
+        + "Handled Behaviors: " + this.handledBehaviors + "\n"
+        + "Availability: " + this.availability + "\n"
+        + "Accepts Insurance: " + (this.acceptsInsurance ? "Yes" : "No") + "\n"
+        + "Licensed Surgeon: " + (this.isSurgeon ? "Yes" : "No") + "\n"
+        + "Licensed Dentist: " + (this.isDentist ? "Yes" : "No");
+    }
+
 	
 }
