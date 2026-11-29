@@ -17,7 +17,7 @@ Sara Craig  |  Project Planning, Software Design, Veterinarian_Aid_BE, Appointme
 Jacob Gomez  |  Initial Concept, Project Planning, Project Proposal, Patient_Info, Doctor_Info, Behavior, Species, Reason_For_Visit, Availability, AppointmentQueue<br>
 Noah Gallaway  |  Project Planning, Software Requirements, VetGUI<br>
 Kyle Crow  |  Part 1 Pre-Submission Revisions<br>
-Vaibhav Kone  |  Behavior, Species, Reason_For_Visit, Availability<br>
+Vaibhav Kone  |  Behavior, Species, Reason_For_Visit, Availability, Patient and Doctor Validation, File Handling, Backend Integration <br>
 Afshine Keshwani  |  Project Planning<br>
 Ethan Ngo  |  Project Planning, VetGUI, Software Testing<br>
 
