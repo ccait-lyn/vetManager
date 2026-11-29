@@ -48,7 +48,7 @@ FR-4            |       addDoctor()                  |       Adds a new doctor t
 FR-5            |       removeDoctor()               |       Removes a doctor from the doctor records.<br>
 FR-6            |       viewCurrentAppointment()     |       Displays the patient with the next appointment.<br>
 FR-7            |       removeNextAppointment()      |       Removes the first appointment in the queue from the queue.<br>
-FR-8            |       <br>
+FR-8            |       findFirstMatch()             |       Shows where a selected appointment is in the queue.<br>
 
 Requirements-to-Implementation Mapping:<br>
 Requirement     |               Supporting Class/ Method             |          GUI Access<br>
@@ -59,7 +59,7 @@ FR-4            |       Veternarian_Aid_BE.addDoctor()               |     N/A<b
 FR-5            |       Veternarian_Aid_BE.removeDoctor()            |     N/A<br>
 FR-6            |       Veternarian_Aid_BE.viewCurrentAppointment()  |     View All Appointments<br>
 FR-7            |       Veternarian_Aid_BE.removeNextAppointment()   |     Remove Appointment<br>
-FR-8            |       Veternarian_Aid_BE.<br>
+FR-8            |       Veternarian_Aid_BE.findFirstMatch()          |     Find Patient<br>
 
 # Software Requirements
 
@@ -74,13 +74,13 @@ FR-8            |       Veternarian_Aid_BE.<br>
 # Future Enhancements
 
 # Team Credits
-Member Name        |                            Contributions<br>
-Caitlyn Ly         |  Group Organization, Project Planning, UML Diagram, Veterinarian_Aid_BE, VetGUI, GenLL<br>
+Member Name        |                                    Contributions<br>
+Caitlyn Ly         |  Group Organization, Project Planning, UML Diagram, Veterinarian_Aid_BE, VetGUI, GenLL, Presentation<br>
 Sara Craig         |  Project Planning, Software Design, Veterinarian_Aid_BE, AppointmentQueue, README<br>
 Jacob Gomez        |  Initial Concept, Project Planning, Project Proposal, Patient_Info, Doctor_Info, Behavior, Species, Reason_For_Visit, Availability, AppointmentQueue<br>
-Noah Gallaway      |  Project Planning, Software Requirements, VetGUI<br>
+Noah Gallaway      |  Project Planning, Software Requirements, VetGUI, Presentation<br>
 Kyle Crow          |  Part 1 Pre-Submission Revisions<br>
-Vaibhav Kone       |  Behavior, Species, Reason_For_Visit, Availability<br>
+Vaibhav Kone       |  Behavior, Species, Reason_For_Visit, Availability, Patient and Doctor Validation, File Handling, Backend Integration<br>
 Afshine Keshwani   |  Project Planning<br>
 Ethan Ngo          |  Project Planning, VetGUI, Software Testing<br>
 
@@ -91,13 +91,16 @@ Stage / Date      |                  Work Completed                         |   
 11/23/2026        |   Minor enhancements to existing code, added GUI Class  |  Added exception handling and polished existing code<br>
 11/27/2026        |   Created Linked List and Queue classes                 |  Implemented related functions for Linked Lists and Queues<br>
 11/28/2026        |   Added File Handling, README, and minor fixes          |  Began to focus on bug testing / fixing and documentation<br>
+11/28/2026        |   Minor revisions to Back End, Queue, and GUI classes   |  More bug fixing / Polishing<br>
 
 # Bugs / Technical Problems Log
-Issue ID / Problem     |          Cause and Investigation          |          Solution / Verification<br>
-
+Issue ID / Problem     |          Cause and Investigation               |     Solution / Verification<br>
+BUG-01                 |  "Confirm" button not connected to Back End    |  Added missing Action Listener<br>
+BUG-02                 |  "addPatient" does not add to patient history  |  Fixed GUI function name mismatch<br>
 
 # Design Changes from Part 1
-Original Design        |          Final Implementation             |          Reason / Effect<br>
-
+Original Design                |              Final Implementation              |             Reason / Effect<br>
+"Surgery" Function             |  "Emergency" classification in patient record  |  Determines appointment queue priority<br>
+"Available Doctors" Function   |  getDoctorRecords() in Back End                |  Displays all currently employed doctors<br>
 
 # References
