@@ -684,6 +684,7 @@ public class VetGUI {
 		return true;
 	}
 	
+	// Resets the remove patient page so that it starts blank when opened
 	private static void clearRemovePatientFields() {
 		removeOwnerName.setText("");
         removePatientName.setText("");

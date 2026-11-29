@@ -76,7 +76,7 @@ public class Veternarian_Aid_BE {
 	    return removed;
 	}
 	
-	//
+	// Gets the genLL from AppointmentQueue
 	public GenLL<Patient_Info> getAppointmentQueueRecords() {
 	    if (appointmentQueue == null) {
 	        return new GenLL<>();
