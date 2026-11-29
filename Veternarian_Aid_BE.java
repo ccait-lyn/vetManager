@@ -10,14 +10,17 @@ public class Veternarian_Aid_BE {
 	public Veternarian_Aid_BE()
 	{
 		try 
-    {
-      appointmentRecords = PatientFileHandler.loadPatients();
-    } 
-    catch (FileNotFoundException e) 
-    {
-      System.out.println("Could not load patient records.");
-      appointmentRecords = new GenLL<>(); 
-    }
+		{
+			appointmentRecords = PatientFileHandler.loadPatients();
+		} 
+		catch (FileNotFoundException e) 
+		{
+			System.out.println("Could not load patient records.");
+			appointmentRecords = new GenLL<>(); 
+		}
+		catch (IllegalArgumentException e) {
+    		throw new IllegalStateException("Patient records are corrupted.", e);
+		}
 		
 		appointmentQueue = new AppointmentQueue();
 		
@@ -28,6 +31,9 @@ public class Veternarian_Aid_BE {
 	        System.out.println("Error loading doctors.");
 	        doctorRecords = new GenLL<>();
 	    }
+		catch (IllegalArgumentException e) {
+    		throw new IllegalStateException("Doctor records are corrupted.", e);
+		}
 	}
 	
 	// Returns every stored appointment.

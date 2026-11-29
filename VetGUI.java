@@ -31,7 +31,7 @@ public class VetGUI {
 	private static JTextField removeOwnerName, removePatientName;
 
 	// Backend that stores the appointments
-	private static Veternarian_Aid_BE backend = new Veternarian_Aid_BE();
+	private static Veternarian_Aid_BE backend;
 
 	// Display area for the Registered appointments screen
 	private static JTextArea registeredArea;
@@ -50,6 +50,23 @@ public class VetGUI {
 	private static JCheckBox insurance, vaccinated, emergency;
 
 	public static void main(String[] args) {
+
+		try 
+		{
+			backend = new Veternarian_Aid_BE();
+		}
+		catch (IllegalStateException ex) 
+		{
+			JOptionPane.showMessageDialog(
+				null,
+				ex.getMessage(),
+				"Error Loading Records",
+				JOptionPane.ERROR_MESSAGE
+			);
+			return;
+		}
+
+
 		applyLookAndFeel();
 
 		// Creates the app window.
@@ -633,6 +650,7 @@ public class VetGUI {
 		            null,
 		            "Could not save patient records."
 		        );
+			return false;
 		}
 
 		JOptionPane.showMessageDialog(null, "Appointment added for " + patientName.getText().trim() + ".");
