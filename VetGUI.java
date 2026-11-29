@@ -469,6 +469,7 @@ public class VetGUI {
 			cardLayout.show(mainPanel, "Screen7");
 		});
 		backButtonP7.addActionListener(e -> cardLayout.show(mainPanel, "Screen1"));
+    searchButton.addActionListener(e -> displayPatientHistory());
 		P2B1.addActionListener(e -> cardLayout.show(mainPanel, "Screen3"));
 		P2B2.addActionListener(e -> cardLayout.show(mainPanel, "Screen4"));
 		P2B3.addActionListener(e -> {
@@ -681,4 +682,9 @@ public class VetGUI {
 		}
 		doctorArea.setCaretPosition(0);
 	}
+
+  private static void displayPatientHistory()
+  {
+      
+  }
 }
