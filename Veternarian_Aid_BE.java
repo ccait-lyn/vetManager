@@ -59,6 +59,29 @@ public class Veternarian_Aid_BE {
 		return appointmentQueue.removeFromQueue();
 	}
 
+	// searchPatientRecords(): Searches for all the appointments associated with a owner and patient's name, and stores them in a GenLL.
+	// This will then be called by the front-end to display the patient's appointment records.
+	public GenLL<Patient_Info> searchPatientRecords(String aOwnerName, String aPatientName)
+	{
+		GenLL<Patient_Info> recordsForPatient = new GenLL<>(); // Initializes a new LL, which will store the appointments/history associated with an owner and patient name.
+
+		// Calls trim() method to make sure any whitespace from input is removed.
+		String ownerName = aOwnerName.trim();
+		String patientName = aPatientName.trim();
+
+		for (int i = 0; i < patientRecords.size(); i++) // Iterate through the current patient records and search for appointments associated with the given info.
+		{
+			Patient_Info patientInfo = patientRecords.get(i);
+
+			if (patientInfo.getOwnerName().equalsIgnoreCase(ownerName) && patientInfo.getPatientName().equalsIgnoreCase(patientName))
+			{
+				recordsForPatient.add(patientInfo);
+			}
+		}
+		
+		return recordsForPatient;
+	}
+
 
 
 	// DOCTOR FILE AND LIST HANDLING
