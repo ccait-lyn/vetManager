@@ -27,7 +27,6 @@ public class VetGUI {
 
 	// Info for patients
 	private static JTextField ownerName, patientName;
-	private static JTextField removeOwnerName, removePatientName;
 
 	// Backend that stores the appointments
 	private static Veternarian_Aid_BE backend = new Veternarian_Aid_BE();
@@ -41,6 +40,10 @@ public class VetGUI {
 	// Inputs and display area for the Patient Records search screen
 	private static JTextField searchOwnerName, searchPatientName;
 	private static JTextArea patientHistoryArea;
+	
+	// Inputs and display area for the Remove Appointments search screen
+	private static JTextField removeOwnerName, removePatientName;
+	private static JTextArea foundPatientArea;
 
 	private static JComboBox<Species> speciesbox;
 	private static JComboBox<Behavior> behaviorbox;
@@ -301,7 +304,7 @@ public class VetGUI {
 		JPanel foundPatientPanel = new JPanel(new BorderLayout());
 		foundPatientPanel.setBackground(SURFACE_BG);
 		foundPatientPanel.setBorder(createCardBorder("Found Patient"));
-		JTextArea foundPatientArea = new JTextArea(6, 25);
+		foundPatientArea = new JTextArea(6, 25);
 		foundPatientArea.setEditable(false);
 		foundPatientArea.setLineWrap(true);
 		foundPatientArea.setWrapStyleWord(true);
@@ -485,6 +488,14 @@ public class VetGUI {
 				cardLayout.show(mainPanel, "Screen1");
 			}
 		});
+		
+		FindButton.addActionListener(e -> {
+			if (findPatient()) {
+				cardLayout.show(mainPanel, "Screen1");
+				clearRemovePatientFields();
+			}
+		});
+
 
 		// Adds the screens to the mainPanel so if you need to add more menus put them here.
 		mainPanel.add(screen1, "Screen1");
@@ -631,6 +642,54 @@ public class VetGUI {
 		clearNewPatientForm();
 		return true;
 	}
+	
+	// Reads the patient and owner name and searches for it
+	// Returns false if incorrect input or no matches found
+	// Returns true if match is found and prompts the user to either delete the appointment thats previewed or cancel operation
+	private static boolean findPatient() {
+		String owner = removeOwnerName.getText().trim();
+		String patient = removePatientName.getText().trim();
+
+		if (owner.isEmpty() || patient.isEmpty()) {
+			foundPatientArea.setText("Please enter both an owner name and a patient name.");
+		    return false;
+		}
+		
+		Patient_Info match = backend.findFirstMatch(owner, patient);
+		if (match == null) {
+			foundPatientArea.setText("No appointment matches found");
+		    return false;
+		}
+		
+		foundPatientArea.setText(match.toString());
+		
+		int choice = JOptionPane.showConfirmDialog(
+	            null,
+	            "Do you want to delete this appointment?",
+	            "Confirm Deletion",
+	            JOptionPane.YES_NO_OPTION
+	    );
+		
+		if (choice == JOptionPane.YES_OPTION) {
+			boolean removed = backend.removeFirstMatch(owner, patient);
+	        if (removed) {
+	        	JOptionPane.showMessageDialog(null, "Appointment removed for " + patient + ".");
+	            removeOwnerName.setText("");
+	            removePatientName.setText("");
+	        } else { 
+	        	JOptionPane.showMessageDialog(null, "Could not remove the appointment.");
+	        }
+		}
+		
+		return true;
+	}
+	
+	// Resets the remove patient page so that it starts blank when opened
+	private static void clearRemovePatientFields() {
+		removeOwnerName.setText("");
+        removePatientName.setText("");
+        foundPatientArea.setText("");
+	}
 
 	// Resets the New Patient form so the next entry starts blank.
 	private static void clearNewPatientForm() {
@@ -647,21 +706,19 @@ public class VetGUI {
 
 	// Fills the Registered screen's display area with every stored appointment.
 	private static void refreshRegisteredAppointments() {
-		GenLL<Patient_Info> records = backend.getAppointmentRecords();
+	    GenLL<Patient_Info> records = backend.getAppointmentQueueRecords();
 
-		if (records.size() == 0) {
-			registeredArea.setText("No appointments are currently registered.");
-			return;
-		}
+	    if (records == null || records.size() == 0) {
+	        registeredArea.setText("No appointments are currently registered.");
+	        return;
+	    }
 
-		// Clear the old list, then add each appointment using Patient_Info's toString().
-		registeredArea.setText("");
-		for (int i = 0; i < records.size(); i++) {
-			registeredArea.append("Appointment #" + (i + 1) + "\n");
-			registeredArea.append(records.get(i).toString() + "\n\n");
-		}
-		registeredArea.setCaretPosition(0);
-
+	    registeredArea.setText("");
+	    for (int i = 0; i < records.size(); i++) {
+	        registeredArea.append("Appointment #" + (i + 1) + "\n");
+	        registeredArea.append(records.get(i).toString() + "\n\n");
+	    }
+	    registeredArea.setCaretPosition(0);
 	}
 
 	// Fills the Veternarian Records screen with every doctor loaded from doctors.txt.

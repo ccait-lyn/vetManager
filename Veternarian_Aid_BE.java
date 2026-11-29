@@ -2,14 +2,14 @@ import java.io.FileNotFoundException;
 import java.util.Set;
 
 public class Veternarian_Aid_BE {
-	// Stores every appointment ever made (one Patient_Info per visit).
-	private GenLL<Patient_Info> appointmentRecords;
+	// Initializes a new record for patients.
+	private GenLL<Patient_Info> patientRecords;
 	private AppointmentQueue appointmentQueue;
 	private GenLL<Doctor_Info> doctorRecords;
 
 	public Veternarian_Aid_BE()
 	{
-		appointmentRecords = new GenLL<>();
+		patientRecords = new GenLL<>();
 		appointmentQueue = new AppointmentQueue();
 		
 	    try 
@@ -21,10 +21,10 @@ public class Veternarian_Aid_BE {
 	    }
 	}
 	
-	// Returns every stored appointment.
-	public GenLL<Patient_Info> getAppointmentRecords()
+	// Returns all stored patient records.
+	public GenLL<Patient_Info> getPatientRecords()
 	{
-		return appointmentRecords;
+		return patientRecords;
 	}
 
 	//Checks for insurance
@@ -44,7 +44,7 @@ public class Veternarian_Aid_BE {
 		// Patient information goes into both structures (LL and queue), so removing it from the queue later does not erase it from the patient's records.
 
 		appointmentQueue.addToQueue(newPatient); // Adds to today's appointment queue.
-		appointmentRecords.add(newPatient);          // Saves every appointment, so repeat visits build a history.
+		patientRecords.add(newPatient);          // Saves every appointment, so repeat visits build a history.
 	}
 	
 	// viewCurrentAppointments(): View all appointments for the day.
@@ -58,8 +58,31 @@ public class Veternarian_Aid_BE {
 	{
 		return appointmentQueue.removeFromQueue();
 	}
+	
+	// findFirsMatch(): Finds a specific patient and returns the first instance it if found
+	public Patient_Info findFirstMatch(String ownerName, String patientName) {
+	    return appointmentQueue.findFirstMatch(ownerName, patientName);
+	}
+	
+	// removeFirstMatch(): Removes a specific appointment using patient name and owner name from queue starting from the head
+	public boolean removeFirstMatch(String ownerName, String patientName) {
+	    Patient_Info match = appointmentQueue.findFirstMatch(ownerName, patientName);
+	    boolean removed = appointmentQueue.removeFirstMatch(ownerName, patientName);
 
+	    if (removed && match != null && patientRecords != null) {
+	        patientRecords.remove(match);
+	    }
 
+	    return removed;
+	}
+	
+	// Gets the genLL from AppointmentQueue
+	public GenLL<Patient_Info> getAppointmentQueueRecords() {
+	    if (appointmentQueue == null) {
+	        return new GenLL<>();
+	    }
+	    return appointmentQueue.toGenLL();
+	}
 
 	// DOCTOR FILE AND LIST HANDLING
 	
@@ -96,5 +119,5 @@ public class Veternarian_Aid_BE {
 	    return false;
 	}
 	
-	
+	// findAppointments() searches through appointment queue and 
 }

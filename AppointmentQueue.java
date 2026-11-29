@@ -61,7 +61,77 @@ public class AppointmentQueue {
 		
 		return result;
 	}
-   
+    
+    //METHOD: Finds a specific patient and returns the first instance it if found
+    public Patient_Info findFirstMatch(String ownerName, String patientName) {
+    	if (ownerName == null || patientName == null) {
+            return null;
+        }
+    	
+    	String targetOwner = ownerName.trim();
+    	String targetPatient = patientName.trim();
+    	Node current = head;
+    	
+    	while (current != null) {
+    		if (current.patient != null
+                    && current.patient.getOwnerName().trim().equalsIgnoreCase(targetOwner)
+                    && current.patient.getPatientName().trim().equalsIgnoreCase(targetPatient)) {
+                return current.patient;
+            }
+            current = current.next;
+    	}
+    	return null;
+    }
+    
+    //METHOD: Removes a specific appointment using patient name and owner name from queue starting from the head    
+    public boolean removeFirstMatch(String ownerName, String patientName) {
+    	if(head == null) {
+    		return false;
+    	}
+    	
+    	String targetOwner = ownerName.trim();
+    	String targetPatient = patientName.trim();
+    	
+    	//check if head node matches
+    	if (head.patient != null
+                && head.patient.getOwnerName().trim().equalsIgnoreCase(targetOwner)
+                && head.patient.getPatientName().trim().equalsIgnoreCase(targetPatient)) {
+            head = head.next;
+            if(head == null) {
+            	tail = null;
+            }
+            size--;
+        	return true;
+    	}
+    	
+    	Node current = head;
+    	while (current != null) {
+    		if(current.next.patient != null
+                    && current.next.patient.getOwnerName().trim().equalsIgnoreCase(targetOwner)
+                    && current.next.patient.getPatientName().trim().equalsIgnoreCase(targetPatient)) {
+    			if (current.next == tail) {
+    				tail = current;
+    			}
+    			current.next = current.next.next;
+    			size--;
+    			return true;
+    		}
+    		current = current.next;
+    	}
+    	return false;
+    }
+    
+    public GenLL<Patient_Info> toGenLL() {
+        GenLL<Patient_Info> list = new GenLL<>();
+        Node current = head;
+        while (current != null) {
+            if (current.patient != null) {
+                list.add(current.patient);
+            }
+            current = current.next;
+        }
+        return list;
+    }
 
   //METHOD: Check if the queue is empty, if no head its empty
     public boolean isEmpty(){
