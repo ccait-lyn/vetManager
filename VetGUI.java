@@ -2,6 +2,7 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 import java.awt.*;
+import java.io.FileNotFoundException;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -621,10 +622,17 @@ public class VetGUI {
 					(reasonForVisit) reasonForVisitbox.getSelectedItem(),
 					emergency.isSelected(),
 					selectedDays);
-		} catch (IllegalArgumentException ex) {
+		} catch (IllegalArgumentException ex) 
+		{
 			// Patient_Info's setters throw this for blank names or missing selections.
 			JOptionPane.showMessageDialog(null, ex.getMessage(), "Invalid Input", JOptionPane.ERROR_MESSAGE);
 			return false;
+		} catch (FileNotFoundException ex)
+		{
+		    JOptionPane.showMessageDialog(
+		            null,
+		            "Could not save patient records."
+		        );
 		}
 
 		JOptionPane.showMessageDialog(null, "Appointment added for " + patientName.getText().trim() + ".");

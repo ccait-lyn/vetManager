@@ -9,7 +9,14 @@ public class Veternarian_Aid_BE {
 
 	public Veternarian_Aid_BE()
 	{
-		patientRecords = new GenLL<>();
+		try 
+		{
+		    patientRecords = PatientFileHandler.loadPatients();
+		} catch (FileNotFoundException e) 
+		{
+		    throw new IllegalStateException("Could not load patients.", e);
+		}
+		
 		appointmentQueue = new AppointmentQueue();
 		
 	    try 
@@ -36,7 +43,7 @@ public class Veternarian_Aid_BE {
 	//addPatient(): Adds a patient's appointment to queue and stores the info to the patient's records.
 	public void addPatient(String newOwnerName,String newPatientName, boolean anInsurance,
 			Species newSpecies,Behavior newBehavior,boolean isVaccinated, 
-			reasonForVisit newReason,boolean isEmergency, Set<Availability> anAvailability)
+			reasonForVisit newReason,boolean isEmergency, Set<Availability> anAvailability) throws FileNotFoundException
 	{
 		Patient_Info newPatient = new Patient_Info(newOwnerName, newPatientName, anInsurance, newSpecies,
 			newBehavior, isVaccinated, newReason, isEmergency, anAvailability);
@@ -45,6 +52,7 @@ public class Veternarian_Aid_BE {
 
 		appointmentQueue.addToQueue(newPatient); // Adds to today's appointment queue.
 		patientRecords.add(newPatient);          // Saves every appointment, so repeat visits build a history.
+		PatientFileHandler.savePatients(patientRecords); // saves to patient records to file
 	}
 	
 	// viewCurrentAppointments(): View all appointments for the day.
@@ -95,6 +103,8 @@ public class Veternarian_Aid_BE {
 
 	    return false;
 	}
+	
+
 	
 	
 }

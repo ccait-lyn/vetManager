@@ -1,0 +1,2 @@
+John Smith|Buddy|true|DOG|Docile|true|CHECK_UP|false|MONDAY
+
