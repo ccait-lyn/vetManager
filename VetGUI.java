@@ -647,7 +647,7 @@ public class VetGUI {
 
 	// Fills the Registered screen's display area with every stored appointment.
 	private static void refreshRegisteredAppointments() {
-		GenLL<Patient_Info> records = backend.getPatientRecords();
+		GenLL<Patient_Info> records = backend.getAppointmentRecords();
 
 		if (records.size() == 0) {
 			registeredArea.setText("No appointments are currently registered.");
