@@ -2,14 +2,14 @@ import java.io.FileNotFoundException;
 import java.util.Set;
 
 public class Veternarian_Aid_BE {
-	// Initializes a new record for patients.
-	private GenLL<Patient_Info> patientRecords;
+	// Stores every appointment ever made (one Patient_Info per visit).
+	private GenLL<Patient_Info> appointmentRecords;
 	private AppointmentQueue appointmentQueue;
 	private GenLL<Doctor_Info> doctorRecords;
 
 	public Veternarian_Aid_BE()
 	{
-		patientRecords = new GenLL<>();
+		appointmentRecords = new GenLL<>();
 		appointmentQueue = new AppointmentQueue();
 		
 	    try 
@@ -21,10 +21,10 @@ public class Veternarian_Aid_BE {
 	    }
 	}
 	
-	// Returns all stored patient records.
-	public GenLL<Patient_Info> getPatientRecords()
+	// Returns every stored appointment.
+	public GenLL<Patient_Info> getAppointmentRecords()
 	{
-		return patientRecords;
+		return appointmentRecords;
 	}
 
 	//Checks for insurance
@@ -44,7 +44,7 @@ public class Veternarian_Aid_BE {
 		// Patient information goes into both structures (LL and queue), so removing it from the queue later does not erase it from the patient's records.
 
 		appointmentQueue.addToQueue(newPatient); // Adds to today's appointment queue.
-		patientRecords.add(newPatient);          // Saves every appointment, so repeat visits build a history.
+		appointmentRecords.add(newPatient);          // Saves every appointment, so repeat visits build a history.
 	}
 	
 	// viewCurrentAppointments(): View all appointments for the day.
