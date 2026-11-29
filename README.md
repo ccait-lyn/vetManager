@@ -12,8 +12,10 @@ Manages scheduling for a veterinary hospital. Adds and removes patient records a
 8. Known Issues / Limitations<br>
 9. Future Enhancements<br>
 10. Team Credits<br>
-11. Development Record<br>
-12. References<br>
+11. Development Records<br>
+12. Bugs / Technical Problems Log<br>
+13. Design Changes from Part 1<br>
+14. References<br>
 
 # Project Title and Team Information
 Project Title: Veterinary Scheduling and Processing System<br>
@@ -38,26 +40,26 @@ Main Java Concepts:<br>
 8. GUI / Event Handling: Provides an easy-to-use interface for the user(s) to interact with.<br>
 
 # Key Features / Core Functions
-Requirement          Function                                  Description<br>
-FR-1            getPatientRecords()            Displays all currently stored records.<br>
-FR-2            addPatient()                   Creates a new patient record and adds it to the appointment queue and the patient records.<br>
-FR-3            getDoctorRecords()             Displays all currently stored doctors.<br>
-FR-4            addDoctor()                    Adds a new doctor to the doctor records.<br>
-FR-5            removeDoctor()                 Removes a doctor from the doctor records.<br>
-FR-6            viewCurrentAppointment()       Displays the patient with the next appointment.<br>
-FR-7            removeNextAppointment()        Removes the first appointment in the queue from the queue.<br>
-FR-8            (currently unfinished "cancel appointment"/ "find patient" function?)<br>
+Requirement     |           Function                 |                 Description<br>
+FR-1            |       getAppointmentRecords()      |       Displays all currently stored records.<br>
+FR-2            |       addPatient()                 |       Creates a new patient record and adds it to the appointment queue and the patient records.<br>
+FR-3            |       getDoctorRecords()           |       Displays all currently stored doctors.<br>
+FR-4            |       addDoctor()                  |       Adds a new doctor to the doctor records.<br>
+FR-5            |       removeDoctor()               |       Removes a doctor from the doctor records.<br>
+FR-6            |       viewCurrentAppointment()     |       Displays the patient with the next appointment.<br>
+FR-7            |       removeNextAppointment()      |       Removes the first appointment in the queue from the queue.<br>
+FR-8            |       <br>
 
 Requirements-to-Implementation Mapping:<br>
-Requirement            Supporting Class/ Method                           GUI Access<br>
-FR-1            Veternarian_Aid_BE.getPatientRecords()            Appointment History<br>
-FR-2            Veternarian_Aid_BE.addPatient()                   New Appointment<br>
-FR-3            Veternarian_Aid_BE.getDoctorRecords()             Currently Staffed Veternarians<br>
-FR-4            Veternarian_Aid_BE.addDoctor()                    N/A<br>
-FR-5            Veternarian_Aid_BE.removeDoctor()                 N/A<br>
-FR-6            Veternarian_Aid_BE.viewCurrentAppointment()       View All Appointments<br>
-FR-7            Veternarian_Aid_BE.removeNextAppointment()        Remove Appointment<br>
-FR-8            Veternarian_Aid_BE.(currently unfinished "cancel appointment"/ "find patient" function?)<br>
+Requirement     |               Supporting Class/ Method             |          GUI Access<br>
+FR-1            |       Veternarian_Aid_BE.getAppointmentRecords()   |     Appointment History<br>
+FR-2            |       Veternarian_Aid_BE.addPatient()              |     New Appointment<br>
+FR-3            |       Veternarian_Aid_BE.getDoctorRecords()        |     Currently Staffed Veternarians<br>
+FR-4            |       Veternarian_Aid_BE.addDoctor()               |     N/A<br>
+FR-5            |       Veternarian_Aid_BE.removeDoctor()            |     N/A<br>
+FR-6            |       Veternarian_Aid_BE.viewCurrentAppointment()  |     View All Appointments<br>
+FR-7            |       Veternarian_Aid_BE.removeNextAppointment()   |     Remove Appointment<br>
+FR-8            |       Veternarian_Aid_BE.<br>
 
 # Software Requirements
 
@@ -72,18 +74,30 @@ FR-8            Veternarian_Aid_BE.(currently unfinished "cancel appointment"/ "
 # Future Enhancements
 
 # Team Credits
-Member Name  |  Contributions<br>
-Caitlyn Ly  |  Group Organization, Project Planning, UML Diagram, Veterinarian_Aid_BE, VetGUI, GenLL<br>
-Sara Craig  |  Project Planning, Software Design, Veterinarian_Aid_BE, AppointmentQueue, README<br>
-Jacob Gomez  |  Initial Concept, Project Planning, Project Proposal, Patient_Info, Doctor_Info, Behavior, Species, Reason_For_Visit, Availability, AppointmentQueue<br>
-Noah Gallaway  |  Project Planning, Software Requirements, VetGUI<br>
-Kyle Crow  |  Part 1 Pre-Submission Revisions<br>
-Vaibhav Kone  |  Behavior, Species, Reason_For_Visit, Availability<br>
-Afshine Keshwani  |  Project Planning<br>
-Ethan Ngo  |  Project Planning, VetGUI, Software Testing<br>
+Member Name        |                            Contributions<br>
+Caitlyn Ly         |  Group Organization, Project Planning, UML Diagram, Veterinarian_Aid_BE, VetGUI, GenLL<br>
+Sara Craig         |  Project Planning, Software Design, Veterinarian_Aid_BE, AppointmentQueue, README<br>
+Jacob Gomez        |  Initial Concept, Project Planning, Project Proposal, Patient_Info, Doctor_Info, Behavior, Species, Reason_For_Visit, Availability, AppointmentQueue<br>
+Noah Gallaway      |  Project Planning, Software Requirements, VetGUI<br>
+Kyle Crow          |  Part 1 Pre-Submission Revisions<br>
+Vaibhav Kone       |  Behavior, Species, Reason_For_Visit, Availability<br>
+Afshine Keshwani   |  Project Planning<br>
+Ethan Ngo          |  Project Planning, VetGUI, Software Testing<br>
 
 # Development Records
-Stage / Date            Work Completed            Important Decisions / Integration<br>
+Stage / Date      |                  Work Completed                         |       Important Decisions / Integration<br>
+11/19/2026        |   Developed Patient and Doctor Info classes             |  Created all needed functions and constructors<br>
+11/22/2026        |   Created Enumerators and Back End classes              |  Connected all currently uploaded classes to the back end<br>
+11/23/2026        |   Minor enhancements to existing code, added GUI Class  |  Added exception handling and polished existing code<br>
+11/27/2026        |   Created Linked List and Queue classes                 |  Implemented related functions for Linked Lists and Queues<br>
+11/28/2026        |   Added File Handling, README, and minor fixes          |  Began to focus on bug testing / fixing and documentation<br>
+
+# Bugs / Technical Problems Log
+Issue ID / Problem     |          Cause and Investigation          |          Solution / Verification<br>
+
+
+# Design Changes from Part 1
+Original Design        |          Final Implementation             |          Reason / Effect<br>
 
 
 # References
