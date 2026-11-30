@@ -179,6 +179,66 @@ public class Veternarian_Aid_BE {
 
 	    return false;
 	}
-	
-	
+
+	// PROCESSING PATIENTS
+
+	// assignNextPatient(): Assigns the patient at the front of the queue to the named doctor,
+	// if that doctor can treat them. Removes the patient from the queue and saves.
+	public Patient_Info assignNextPatient(String doctorName) throws FileNotFoundException {
+	    Patient_Info patient = appointmentQueue.headInfo();
+	    if (patient == null) {
+	        return null;
+	    }
+
+	    for (int i = 0; i < doctorRecords.size(); i++)
+	    {
+	        Doctor_Info doctor = doctorRecords.get(i);
+	        if (doctor.getDoctorName().equalsIgnoreCase(doctorName)) {
+
+	            if (doctor.canTreatPatient(patient))
+	            {
+	                appointmentQueue.removeFromQueue();
+	                saveQueue(); // keep queue.txt in sync so processed patients don't come back
+	                doctor.incrementPatientsHelped();
+	                saveDoctorRecords();
+	                return patient;
+	            }
+
+	            return null;
+	        }
+	    }
+
+	    return null;
+	}
+
+	// getNextPatient(): Returns the patient at the front of the queue without removing them.
+	public Patient_Info getNextPatient()
+	{
+	    return appointmentQueue.headInfo();
+	}
+
+	// getCompatibleDoctors(): Returns a list of doctors who can treat the next patient in the queue.
+	public GenLL<Doctor_Info> getCompatibleDoctors()
+	{
+	    GenLL<Doctor_Info> compatibleDoctors = new GenLL<>();
+
+	    Patient_Info patient = getNextPatient();
+
+	    if (patient == null)
+	    {
+	        return compatibleDoctors;
+	    }
+
+	    for (int i = 0; i < doctorRecords.size(); i++)
+	    {
+	        Doctor_Info doctor = doctorRecords.get(i);
+
+	        if (doctor.canTreatPatient(patient))
+	        {
+	            compatibleDoctors.add(doctor);
+	        }
+	    }
+
+	    return compatibleDoctors;
+	}
 }

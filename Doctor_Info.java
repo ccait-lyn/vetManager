@@ -11,13 +11,15 @@ public class Doctor_Info {
 	private boolean acceptsInsurance; //whether the doctor accepts insurance
 	private boolean isSurgeon; //qualified to do surgries
 	private boolean isDentist;// Qaulified to do dental
+	private int patientsHelped;//a amount to see how many patients a doctor has helped
 ////DOCTOR INFO
 	
 
 ///CONSTRUCTOR
 	public Doctor_Info(String doctorName, Set<Species> speciesExperience,
 					   Set<Behavior> handledBehaviors, Set<Availability> 
-					   availableDays, boolean acceptsInsurance, boolean isSurgeon, boolean isDentist)
+					   availableDays, boolean acceptsInsurance, boolean isSurgeon, boolean isDentist,
+					   int patientsHelped)
 	{
         setDoctorName(doctorName);
         setSupportedSpecies(speciesExperience);
@@ -27,6 +29,7 @@ public class Doctor_Info {
         this.acceptsInsurance = acceptsInsurance;
         this.isSurgeon = isSurgeon;
         this.isDentist = isDentist;
+        this.patientsHelped = patientsHelped;
 	}
 
 ///CONSTRUCTOR
@@ -49,6 +52,11 @@ public class Doctor_Info {
 		return availability;
 	}
 
+	public int getPatientsHelped() {
+	    return patientsHelped;
+	}
+
+	
 	public boolean acceptsInsurance(){
 		return acceptsInsurance;
 	}
@@ -112,6 +120,10 @@ public class Doctor_Info {
     public void setDentist(boolean isDentist) {
         this.isDentist = isDentist;
     }
+    
+    public void incrementPatientsHelped() {
+        patientsHelped++;
+    }
 
 ////SETTERS
 
@@ -167,7 +179,8 @@ public class Doctor_Info {
         + "Availability: " + this.availability + "\n"
         + "Accepts Insurance: " + (this.acceptsInsurance ? "Yes" : "No") + "\n"
         + "Licensed Surgeon: " + (this.isSurgeon ? "Yes" : "No") + "\n"
-        + "Licensed Dentist: " + (this.isDentist ? "Yes" : "No");
+        + "Licensed Dentist: " + (this.isDentist ? "Yes" : "No") + "\n"
+        + "Patients Helped: " + patientsHelped ;
     }
 
 	
