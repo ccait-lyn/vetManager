@@ -25,7 +25,8 @@ public class DoctorFileHandler
                     + joinEnums(doctor.getAvailableDays()) + "|"
                     + doctor.acceptsInsurance() + "|"
                     + doctor.isSurgeon() + "|"
-                    + doctor.isDentist());
+                    + doctor.isDentist()+"|"
+                    + doctor.getPatientsHelped());
         }
 
         output.close();
@@ -39,7 +40,6 @@ public class DoctorFileHandler
         GenLL<Doctor_Info> doctors = new GenLL<>();
         File file = new File("doctors.txt");
 
-
         Scanner input = new Scanner(file);
 
         while (input.hasNextLine()) 
@@ -49,7 +49,7 @@ public class DoctorFileHandler
             if (!line.isEmpty()) {
                 String[] parts = line.split("\\|");
 
-                if (parts.length != 7) 
+                if (parts.length != 8) 
                 {
                     input.close();
                     throw new IllegalArgumentException("Invalid doctor record: " + line);
@@ -77,8 +77,9 @@ public class DoctorFileHandler
                         parts[0], species, behaviors, days,
                         Boolean.parseBoolean(parts[4]),
                         Boolean.parseBoolean(parts[5]),
-                        Boolean.parseBoolean(parts[6]));
-
+                        Boolean.parseBoolean(parts[6]),
+                        Integer.parseInt(parts[7]));
+                
                 doctors.add(doctor);
             }
         }
