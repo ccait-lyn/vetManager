@@ -95,6 +95,51 @@ public class Veternarian_Aid_BE {
 
 	    return false;
 	}
-	
+	    // Searches all historical appointments for a patient.
+    public GenLL<Patient_Info> searchPatientHistory(
+            String owner, String patient) {
+
+        validateSearchNames(owner, patient);
+
+        GenLL<Patient_Info> results = new GenLL<>();
+
+        for (int i = 0; i < appointmentRecords.size(); i++) {
+            Patient_Info record = appointmentRecords.get(i);
+
+            if (record.getOwnerName().equalsIgnoreCase(owner.trim())
+                    && record.getPatientName().equalsIgnoreCase(patient.trim())) {
+                results.add(record);
+            }
+        }
+
+        return results;
+    }
+
+    // Returns the current appointment queue.
+    public GenLL<Patient_Info> getActiveAppointments() {
+        return appointmentQueue.getActiveAppointments();
+    }
+
+    // Finds a patient's active appointment.
+    public Patient_Info findAppointment(String owner, String patient) {
+        validateSearchNames(owner, patient);
+
+        return appointmentQueue.findAppointment(
+                owner.trim(), patient.trim());
+    }
+
+    // Cancels an active appointment.
+    public boolean cancelAppointment(Patient_Info appointment) {
+        return appointmentQueue.cancelAppointment(appointment);
+    }
+
+    // Validates patient search information.
+    private void validateSearchNames(String owner, String patient) {
+        if (owner == null || owner.isBlank()
+                || patient == null || patient.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Owner name and patient name are required.");
+        }
+    }
 	
 }
