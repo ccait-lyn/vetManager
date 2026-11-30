@@ -18,7 +18,7 @@ Jacob Gomez  |  Initial Concept, Project Planning, Project Proposal, Patient_Inf
 Noah Gallaway  |  Project Planning, Software Requirements, VetGUI<br>
 Kyle Crow  |  Part 1 Pre-Submission Revisions<br>
 Vaibhav Kone  |  Behavior, Species, Reason_For_Visit, Availability, Patient and Doctor Validation, File Handling, Backend Integration <br>
-Afshine Keshwani  |  Project Planning<br>
+Afshine Keshwani  |  Project Planning, Patient History Search, Appointment Cancellation, Appointment Queue Management, Backend Implementation, GUI Event Handling, Input Validation, Software Testing and Debugging.<br>
 Ethan Ngo  |  Project Planning, VetGUI, Software Testing<br>
 
 # References
