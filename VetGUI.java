@@ -48,6 +48,13 @@ public class VetGUI {
 	private static JComboBox<reasonForVisit> reasonForVisitbox;
 	private static JComboBox<Availability> availabilitybox;
 	private static JCheckBox insurance, vaccinated, emergency;
+	
+	// Info for doctors
+	private static JTextField doctorName, removeDoctorName;
+	private static JCheckBox[] doctorSpecies;
+	private static JCheckBox[] doctorBehaviors;
+	private static JCheckBox[] doctorAvailability;
+	private static JCheckBox doctorInsurance, surgeon, dentist;
 
 	public static void main(String[] args) {
 		applyLookAndFeel();
@@ -483,7 +490,7 @@ public class VetGUI {
 		JLabel doctorNameLabel = new JLabel("Doctor Name:");
 		styleFieldLabel(doctorNameLabel);
 
-		JTextField doctorName = new JTextField();
+		doctorName = new JTextField();
 		styleTextField(doctorName);
 
 		doctorNamePanel.add(doctorNameLabel, BorderLayout.NORTH);
@@ -494,7 +501,7 @@ public class VetGUI {
 		doctorSpeciesPanel.setBackground(SURFACE_BG);
 		doctorSpeciesPanel.setBorder(createCardBorder("Species Experience"));
 
-		JCheckBox[] doctorSpecies = new JCheckBox[Species.values().length];
+		doctorSpecies = new JCheckBox[Species.values().length];
 
 		for (int i = 0; i < doctorSpecies.length; i++)
 		{
@@ -508,7 +515,7 @@ public class VetGUI {
 		doctorBehaviorPanel.setBackground(SURFACE_BG);
 		doctorBehaviorPanel.setBorder(createCardBorder("Handled Behaviors"));
 
-		JCheckBox[] doctorBehaviors = new JCheckBox[Behavior.values().length];
+		doctorBehaviors = new JCheckBox[Behavior.values().length];
 
 		for (int i = 0; i < doctorBehaviors.length; i++)
 		{
@@ -522,7 +529,7 @@ public class VetGUI {
 		doctorAvailabilityPanel.setBackground(SURFACE_BG);
 		doctorAvailabilityPanel.setBorder(createCardBorder("Availability"));
 
-		JCheckBox[] doctorAvailability = new JCheckBox[Availability.values().length];
+		doctorAvailability = new JCheckBox[Availability.values().length];
 
 		for (int i = 0; i < doctorAvailability.length; i++)
 		{
@@ -544,9 +551,9 @@ public class VetGUI {
 		doctorCheckBoxPanel.setBackground(SURFACE_BG);
 		doctorCheckBoxPanel.setBorder(createCardBorder("Additional Information"));
 
-		JCheckBox doctorInsurance = new JCheckBox("Insurance");
-		JCheckBox surgeon = new JCheckBox("Surgeon");
-		JCheckBox dentist = new JCheckBox("Dentist");
+		doctorInsurance = new JCheckBox("Insurance");
+		surgeon = new JCheckBox("Surgeon");
+		dentist = new JCheckBox("Dentist");
 
 		styleCheckBox(doctorInsurance);
 		styleCheckBox(surgeon);
@@ -598,7 +605,7 @@ public class VetGUI {
 		JLabel removeDoctorLabel = new JLabel("Doctor Name:");
 		styleFieldLabel(removeDoctorLabel);
 
-		JTextField removeDoctorName = new JTextField();
+		removeDoctorName = new JTextField();
 		styleTextField(removeDoctorName);
 
 		removeDoctorPanel.add(removeDoctorLabel, BorderLayout.NORTH);
@@ -661,124 +668,31 @@ public class VetGUI {
 
 		//ADD DOCTOR EVENTS
 
-		addDoctorButton.addActionListener(e ->
-			cardLayout.show(mainPanel, "Screen8"));
-
-		removeDoctorButton.addActionListener(e ->
-			cardLayout.show(mainPanel, "Screen9"));
-
-		backButtonP8.addActionListener(e ->
-			cardLayout.show(mainPanel, "Screen6"));
-
-		backButtonP9.addActionListener(e ->
-			cardLayout.show(mainPanel, "Screen6"));
-
 		confirmDoctorButton.addActionListener(e -> {
-
-			Set<Species> selectedSpecies = new HashSet<>();
-			Set<Behavior> selectedBehaviors = new HashSet<>();
-			Set<Availability> selectedDays = new HashSet<>();
-
-			for (int i = 0; i < doctorSpecies.length; i++)
-			{
-				if (doctorSpecies[i].isSelected())
-				{
-					selectedSpecies.add(Species.values()[i]);
-				}
-			}
-
-			for (int i = 0; i < doctorBehaviors.length; i++)
-			{
-				if (doctorBehaviors[i].isSelected())
-				{
-					selectedBehaviors.add(Behavior.values()[i]);
-				}
-			}
-
-			for (int i = 0; i < doctorAvailability.length; i++)
-			{
-				if (doctorAvailability[i].isSelected())
-				{
-					selectedDays.add(Availability.values()[i]);
-				}
-			}
-
-			try
-			{
-				Doctor_Info doctor = new Doctor_Info(
-					doctorName.getText().trim(),
-					selectedSpecies,
-					selectedBehaviors,
-					selectedDays,
-					doctorInsurance.isSelected(),
-					surgeon.isSelected(),
-					dentist.isSelected()
-				);
-
-				backend.addDoctor(doctor);
-
-				JOptionPane.showMessageDialog(null, "Doctor added successfully.");
-				
-				doctorName.setText("");
-
-				for (int i = 0; i < doctorSpecies.length; i++)
-				{
-				    doctorSpecies[i].setSelected(false);
-				}
-
-				for (int i = 0; i < doctorBehaviors.length; i++)
-				{
-				    doctorBehaviors[i].setSelected(false);
-				}
-
-				for (int i = 0; i < doctorAvailability.length; i++)
-				{
-				    doctorAvailability[i].setSelected(false);
-				}
-
-				doctorInsurance.setSelected(false);
-				surgeon.setSelected(false);
-				dentist.setSelected(false);
-
-				refreshDoctorRecords();
-				cardLayout.show(mainPanel, "Screen6");
-
-			} catch (IllegalArgumentException ex)
-			{
-				JOptionPane.showMessageDialog(null, ex.getMessage());
-
-			} catch (FileNotFoundException ex)
-			{
-				refreshDoctorRecords();
-				JOptionPane.showMessageDialog(null,
-					"Doctor added, but file could not be saved.");
-			}
+		    if (addDoctorFromForm()) {
+		        refreshDoctorRecords();
+		        cardLayout.show(mainPanel, "Screen6");
+		    }
 		});
 
 		confirmRemoveDoctor.addActionListener(e -> {
-
-			try
-			{
-				if (backend.removeDoctor(removeDoctorName.getText().trim()))
-				{
-					JOptionPane.showMessageDialog(null, "Doctor removed successfully.");
-
-					removeDoctorName.setText("");
-					refreshDoctorRecords();
-					cardLayout.show(mainPanel, "Screen6");
-				}
-				else
-				{
-					JOptionPane.showMessageDialog(null, "Doctor not found.");
-				}
-
-			} catch (FileNotFoundException ex)
-			{
-				refreshDoctorRecords();
-				JOptionPane.showMessageDialog(null,
-					"Doctor removed, but file could not be saved.");
-			}
+		    if (removeDoctorFromForm()) {
+		        refreshDoctorRecords();
+		        cardLayout.show(mainPanel, "Screen6");
+		    }
 		});
+		
+		addDoctorButton.addActionListener(e ->
+	    	cardLayout.show(mainPanel, "Screen8"));
+
+		removeDoctorButton.addActionListener(e ->
+	    	cardLayout.show(mainPanel, "Screen9"));
+
+		backButtonP8.addActionListener(e ->
+		    cardLayout.show(mainPanel, "Screen6"));
+
+		backButtonP9.addActionListener(e ->
+		    cardLayout.show(mainPanel, "Screen6"));
 
 				// Adds the screens to the mainPanel so if you need to add more menus put them here.
 				mainPanel.add(screen1, "Screen1");
@@ -976,5 +890,121 @@ public class VetGUI {
 			doctorArea.append(doctors.get(i).toString() + "\n\n");
 		}
 		doctorArea.setCaretPosition(0);
+	}
+	
+	// Reads the doctor form and sends it to the backend.
+	private static boolean addDoctorFromForm()
+	{
+	    Set<Species> selectedSpecies = new HashSet<>();
+	    Set<Behavior> selectedBehaviors = new HashSet<>();
+	    Set<Availability> selectedDays = new HashSet<>();
+
+	    for (int i = 0; i < doctorSpecies.length; i++)
+	    {
+	        if (doctorSpecies[i].isSelected())
+	        {
+	            selectedSpecies.add(Species.values()[i]);
+	        }
+	    }
+
+	    for (int i = 0; i < doctorBehaviors.length; i++)
+	    {
+	        if (doctorBehaviors[i].isSelected())
+	        {
+	            selectedBehaviors.add(Behavior.values()[i]);
+	        }
+	    }
+
+	    for (int i = 0; i < doctorAvailability.length; i++)
+	    {
+	        if (doctorAvailability[i].isSelected())
+	        {
+	            selectedDays.add(Availability.values()[i]);
+	        }
+	    }
+
+	    try
+	    {
+	        Doctor_Info doctor = new Doctor_Info(
+	            doctorName.getText().trim(),
+	            selectedSpecies,
+	            selectedBehaviors,
+	            selectedDays,
+	            doctorInsurance.isSelected(),
+	            surgeon.isSelected(),
+	            dentist.isSelected()
+	        );
+
+	        backend.addDoctor(doctor);
+
+	    } catch (IllegalArgumentException ex)
+	    {
+	        JOptionPane.showMessageDialog(null, ex.getMessage());
+	        return false;
+
+	    } catch (FileNotFoundException ex)
+	    {
+	        refreshDoctorRecords();
+	        JOptionPane.showMessageDialog(null,
+	            "Doctor added, but file could not be saved.");
+	        return false;
+	    }
+
+	    JOptionPane.showMessageDialog(null, "Doctor added successfully.");
+	    clearNewDoctorForm();
+	    return true;
+	}
+	
+	// Resets the doctor registration form.
+	private static void clearNewDoctorForm()
+	{
+	    doctorName.setText("");
+
+	    for (int i = 0; i < doctorSpecies.length; i++)
+	    {
+	        doctorSpecies[i].setSelected(false);
+	    }
+
+	    for (int i = 0; i < doctorBehaviors.length; i++)
+	    {
+	        doctorBehaviors[i].setSelected(false);
+	    }
+
+	    for (int i = 0; i < doctorAvailability.length; i++)
+	    {
+	        doctorAvailability[i].setSelected(false);
+	    }
+
+	    doctorInsurance.setSelected(false);
+	    surgeon.setSelected(false);
+	    dentist.setSelected(false);
+	}
+	
+	// Reads the doctor's name and removes the doctor.
+	private static boolean removeDoctorFromForm()
+	{
+	    try
+	    {
+	        if (backend.removeDoctor(removeDoctorName.getText().trim()))
+	        {
+	            JOptionPane.showMessageDialog(null,
+	                "Doctor removed successfully.");
+
+	            removeDoctorName.setText("");
+	            return true;
+	        }
+	        else
+	        {
+	            JOptionPane.showMessageDialog(null, "Doctor not found.");
+	            return false;
+	        }
+
+	    } catch (FileNotFoundException ex)
+	    {
+	        refreshDoctorRecords();
+	        JOptionPane.showMessageDialog(null,
+	            "Doctor removed, but file could not be saved.");
+	        return false;
+	    }
 	}
 }
