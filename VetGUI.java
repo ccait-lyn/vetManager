@@ -4,6 +4,7 @@ import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.util.HashSet;
 import java.util.Set;
+import java.io.FileNotFoundException;
 
 public class VetGUI {
 
@@ -380,12 +381,24 @@ public class VetGUI {
 		doctorPanel.add(doctorScroll, BorderLayout.CENTER);
 		screen6.add(doctorPanel, BorderLayout.CENTER);
 
-		// BACK BUTTON
-		JButton backButtonP6 = new JButton("Back");
+
+		// DOCTOR BUTTONS
+		JButton backButtonP6 = new JButton("Back"); // Back button to return to the main menu
+		JButton addDoctorButton = new JButton("Add Doctor");
+		JButton removeDoctorButton = new JButton("Remove Doctor");
+
 		styleSecondaryButton(backButtonP6, ACTION_BTN_FONT);
+		styleSecondaryButton(addDoctorButton, ACTION_BTN_FONT);
+		styleSecondaryButton(removeDoctorButton, ACTION_BTN_FONT);
+
 		JPanel doctorButtonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 14, 4));
 		doctorButtonPanel.setBackground(APP_BG);
+
 		doctorButtonPanel.add(backButtonP6);
+		doctorButtonPanel.add(addDoctorButton);
+		doctorButtonPanel.add(removeDoctorButton);
+
+		
 		screen6.add(doctorButtonPanel, BorderLayout.SOUTH);
 
 		// SCREEN 7: Patient Records (search appointments by owner and patient name)
@@ -454,6 +467,166 @@ public class VetGUI {
 		searchButtonPanel.add(searchButton);
 		screen7.add(searchButtonPanel, BorderLayout.SOUTH); // searchButton still needs a listener that calls the backend search
 
+		//<----------------------- SCREEN 8: Adding New Doctor  ----------------------->
+		JPanel screen8 = new JPanel(new BorderLayout(15, 15));
+		screen8.setBackground(APP_BG);
+		screen8.setBorder(createScreenPadding());
+
+		JLabel pageTitleP8 = new JLabel("Add Doctor", SwingConstants.CENTER);
+		stylePageTitle(pageTitleP8);
+		screen8.add(pageTitleP8, BorderLayout.NORTH);
+
+		// DOCTOR NAME
+		JPanel doctorNamePanel = new JPanel(new BorderLayout(5, 5));
+		doctorNamePanel.setBackground(SURFACE_BG);
+
+		JLabel doctorNameLabel = new JLabel("Doctor Name:");
+		styleFieldLabel(doctorNameLabel);
+
+		JTextField doctorName = new JTextField();
+		styleTextField(doctorName);
+
+		doctorNamePanel.add(doctorNameLabel, BorderLayout.NORTH);
+		doctorNamePanel.add(doctorName, BorderLayout.CENTER);
+
+		// SPECIES
+		JPanel doctorSpeciesPanel = new JPanel(new GridLayout(0, 1));
+		doctorSpeciesPanel.setBackground(SURFACE_BG);
+		doctorSpeciesPanel.setBorder(createCardBorder("Species Experience"));
+
+		JCheckBox[] doctorSpecies = new JCheckBox[Species.values().length];
+
+		for (int i = 0; i < doctorSpecies.length; i++)
+		{
+			doctorSpecies[i] = new JCheckBox(Species.values()[i].toString());
+			styleCheckBox(doctorSpecies[i]);
+			doctorSpeciesPanel.add(doctorSpecies[i]);
+		}
+
+		// BEHAVIOR
+		JPanel doctorBehaviorPanel = new JPanel(new GridLayout(0, 1));
+		doctorBehaviorPanel.setBackground(SURFACE_BG);
+		doctorBehaviorPanel.setBorder(createCardBorder("Handled Behaviors"));
+
+		JCheckBox[] doctorBehaviors = new JCheckBox[Behavior.values().length];
+
+		for (int i = 0; i < doctorBehaviors.length; i++)
+		{
+			doctorBehaviors[i] = new JCheckBox(Behavior.values()[i].toString());
+			styleCheckBox(doctorBehaviors[i]);
+			doctorBehaviorPanel.add(doctorBehaviors[i]);
+		}
+
+		// AVAILABILITY
+		JPanel doctorAvailabilityPanel = new JPanel(new GridLayout(0, 1));
+		doctorAvailabilityPanel.setBackground(SURFACE_BG);
+		doctorAvailabilityPanel.setBorder(createCardBorder("Availability"));
+
+		JCheckBox[] doctorAvailability = new JCheckBox[Availability.values().length];
+
+		for (int i = 0; i < doctorAvailability.length; i++)
+		{
+			doctorAvailability[i] = new JCheckBox(Availability.values()[i].toString());
+			styleCheckBox(doctorAvailability[i]);
+			doctorAvailabilityPanel.add(doctorAvailability[i]);
+		}
+
+		// SELECTION PANEL
+		JPanel doctorSelectionPanel = new JPanel(new GridLayout(1, 3, 10, 10));
+		doctorSelectionPanel.setBackground(APP_BG);
+
+		doctorSelectionPanel.add(doctorSpeciesPanel);
+		doctorSelectionPanel.add(doctorBehaviorPanel);
+		doctorSelectionPanel.add(doctorAvailabilityPanel);
+
+		// CHECKBOXES
+		JPanel doctorCheckBoxPanel = new JPanel(new FlowLayout());
+		doctorCheckBoxPanel.setBackground(SURFACE_BG);
+		doctorCheckBoxPanel.setBorder(createCardBorder("Additional Information"));
+
+		JCheckBox doctorInsurance = new JCheckBox("Insurance");
+		JCheckBox surgeon = new JCheckBox("Surgeon");
+		JCheckBox dentist = new JCheckBox("Dentist");
+
+		styleCheckBox(doctorInsurance);
+		styleCheckBox(surgeon);
+		styleCheckBox(dentist);
+
+		doctorCheckBoxPanel.add(doctorInsurance);
+		doctorCheckBoxPanel.add(surgeon);
+		doctorCheckBoxPanel.add(dentist);
+
+		// CENTER PANEL
+		JPanel doctorCenterPanel = new JPanel(new BorderLayout(10, 10));
+		doctorCenterPanel.setBackground(APP_BG);
+
+		doctorCenterPanel.add(doctorNamePanel, BorderLayout.NORTH);
+		doctorCenterPanel.add(doctorSelectionPanel, BorderLayout.CENTER);
+		doctorCenterPanel.add(doctorCheckBoxPanel, BorderLayout.SOUTH);
+
+		screen8.add(doctorCenterPanel, BorderLayout.CENTER);
+
+		// CONFIRM BUTTON
+		JButton confirmDoctorButton = new JButton("Confirm Registration");
+		JButton backButtonP8 = new JButton("Back");
+
+		stylePrimaryButton(confirmDoctorButton, ACTION_BTN_FONT);
+		styleSecondaryButton(backButtonP8, ACTION_BTN_FONT);
+
+		JPanel doctorConfirmPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 14, 4));
+		doctorConfirmPanel.setBackground(APP_BG);
+
+		doctorConfirmPanel.add(backButtonP8);
+		doctorConfirmPanel.add(confirmDoctorButton);
+
+		screen8.add(doctorConfirmPanel, BorderLayout.SOUTH);
+
+		//<----------------------- SCREEN 9: Remove Doctor ----------------------->
+		JPanel screen9 = new JPanel(new BorderLayout(15, 15));
+		screen9.setBackground(APP_BG);
+		screen9.setBorder(createScreenPadding());
+
+		JLabel pageTitleP9 = new JLabel("Remove Doctor", SwingConstants.CENTER);
+		stylePageTitle(pageTitleP9);
+		screen9.add(pageTitleP9, BorderLayout.NORTH);
+
+		// INPUT PANEL
+		JPanel removeDoctorPanel = new JPanel(new BorderLayout(5, 5));
+		removeDoctorPanel.setBackground(SURFACE_BG);
+		removeDoctorPanel.setBorder(createCardBorder("Doctor Information"));
+
+		JLabel removeDoctorLabel = new JLabel("Doctor Name:");
+		styleFieldLabel(removeDoctorLabel);
+
+		JTextField removeDoctorName = new JTextField();
+		styleTextField(removeDoctorName);
+
+		removeDoctorPanel.add(removeDoctorLabel, BorderLayout.NORTH);
+		removeDoctorPanel.add(removeDoctorName, BorderLayout.CENTER);
+
+		JPanel removeDoctorCenterPanel = new JPanel(new BorderLayout());
+		removeDoctorCenterPanel.setBackground(APP_BG);
+		removeDoctorCenterPanel.add(removeDoctorPanel, BorderLayout.NORTH);
+
+		screen9.add(removeDoctorCenterPanel, BorderLayout.CENTER);
+
+		// BUTTONS
+		JButton confirmRemoveDoctor = new JButton("Remove Doctor");
+		JButton backButtonP9 = new JButton("Back");
+
+		stylePrimaryButton(confirmRemoveDoctor, ACTION_BTN_FONT);
+		styleSecondaryButton(backButtonP9, ACTION_BTN_FONT);
+
+		JPanel removeDoctorButtonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 14, 4));
+		removeDoctorButtonPanel.setBackground(APP_BG);
+
+		removeDoctorButtonPanel.add(backButtonP9);
+		removeDoctorButtonPanel.add(confirmRemoveDoctor);
+
+		screen9.add(removeDoctorButtonPanel, BorderLayout.SOUTH);
+
+		
+
 		// ACTIONLISTENER SECTION
 		P1B1.addActionListener(e -> cardLayout.show(mainPanel, "Screen2"));
 		P1B3.addActionListener(e -> {
@@ -486,32 +659,155 @@ public class VetGUI {
 			}
 		});
 
-		// Adds the screens to the mainPanel so if you need to add more menus put them here.
-		mainPanel.add(screen1, "Screen1");
-		mainPanel.add(screen2, "Screen2");
-		mainPanel.add(screen3, "Screen3");
-		mainPanel.add(screen4, "Screen4");
-		mainPanel.add(screen5, "Screen5");
-		mainPanel.add(screen6, "Screen6");
-		mainPanel.add(screen7, "Screen7");
+		//ADD DOCTOR EVENTS
 
-		// These dont need to be tuched just a closing and opening of the panel.
-		frame.add(mainPanel);
-		frame.setVisible(true);
-	}
+		addDoctorButton.addActionListener(e ->
+			cardLayout.show(mainPanel, "Screen8"));
 
-	private static void applyLookAndFeel() {
-		try {
-			for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
-				if ("Nimbus".equals(info.getName())) {
-					UIManager.setLookAndFeel(info.getClassName());
-					return;
+		removeDoctorButton.addActionListener(e ->
+			cardLayout.show(mainPanel, "Screen9"));
+
+		backButtonP8.addActionListener(e ->
+			cardLayout.show(mainPanel, "Screen6"));
+
+		backButtonP9.addActionListener(e ->
+			cardLayout.show(mainPanel, "Screen6"));
+
+		confirmDoctorButton.addActionListener(e -> {
+
+			Set<Species> selectedSpecies = new HashSet<>();
+			Set<Behavior> selectedBehaviors = new HashSet<>();
+			Set<Availability> selectedDays = new HashSet<>();
+
+			for (int i = 0; i < doctorSpecies.length; i++)
+			{
+				if (doctorSpecies[i].isSelected())
+				{
+					selectedSpecies.add(Species.values()[i]);
 				}
 			}
-			UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-		} catch (Exception ignored) {
-			// Fall back to default Swing L&F if unavailable
-		}
+
+			for (int i = 0; i < doctorBehaviors.length; i++)
+			{
+				if (doctorBehaviors[i].isSelected())
+				{
+					selectedBehaviors.add(Behavior.values()[i]);
+				}
+			}
+
+			for (int i = 0; i < doctorAvailability.length; i++)
+			{
+				if (doctorAvailability[i].isSelected())
+				{
+					selectedDays.add(Availability.values()[i]);
+				}
+			}
+
+			try
+			{
+				Doctor_Info doctor = new Doctor_Info(
+					doctorName.getText().trim(),
+					selectedSpecies,
+					selectedBehaviors,
+					selectedDays,
+					doctorInsurance.isSelected(),
+					surgeon.isSelected(),
+					dentist.isSelected()
+				);
+
+				backend.addDoctor(doctor);
+
+				JOptionPane.showMessageDialog(null, "Doctor added successfully.");
+				
+				doctorName.setText("");
+
+				for (int i = 0; i < doctorSpecies.length; i++)
+				{
+				    doctorSpecies[i].setSelected(false);
+				}
+
+				for (int i = 0; i < doctorBehaviors.length; i++)
+				{
+				    doctorBehaviors[i].setSelected(false);
+				}
+
+				for (int i = 0; i < doctorAvailability.length; i++)
+				{
+				    doctorAvailability[i].setSelected(false);
+				}
+
+				doctorInsurance.setSelected(false);
+				surgeon.setSelected(false);
+				dentist.setSelected(false);
+
+				refreshDoctorRecords();
+				cardLayout.show(mainPanel, "Screen6");
+
+			} catch (IllegalArgumentException ex)
+			{
+				JOptionPane.showMessageDialog(null, ex.getMessage());
+
+			} catch (FileNotFoundException ex)
+			{
+				refreshDoctorRecords();
+				JOptionPane.showMessageDialog(null,
+					"Doctor added, but file could not be saved.");
+			}
+		});
+
+		confirmRemoveDoctor.addActionListener(e -> {
+
+			try
+			{
+				if (backend.removeDoctor(removeDoctorName.getText().trim()))
+				{
+					JOptionPane.showMessageDialog(null, "Doctor removed successfully.");
+
+					removeDoctorName.setText("");
+					refreshDoctorRecords();
+					cardLayout.show(mainPanel, "Screen6");
+				}
+				else
+				{
+					JOptionPane.showMessageDialog(null, "Doctor not found.");
+				}
+
+			} catch (FileNotFoundException ex)
+			{
+				refreshDoctorRecords();
+				JOptionPane.showMessageDialog(null,
+					"Doctor removed, but file could not be saved.");
+			}
+		});
+
+				// Adds the screens to the mainPanel so if you need to add more menus put them here.
+				mainPanel.add(screen1, "Screen1");
+				mainPanel.add(screen2, "Screen2");
+				mainPanel.add(screen3, "Screen3");
+				mainPanel.add(screen4, "Screen4");
+				mainPanel.add(screen5, "Screen5");
+				mainPanel.add(screen6, "Screen6");
+				mainPanel.add(screen7, "Screen7");
+				mainPanel.add(screen8, "Screen8");
+				mainPanel.add(screen9, "Screen9");
+
+				// These dont need to be tuched just a closing and opening of the panel.
+				frame.add(mainPanel);
+				frame.setVisible(true);
+			}
+
+			private static void applyLookAndFeel() {
+				try {
+					for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+						if ("Nimbus".equals(info.getName())) {
+							UIManager.setLookAndFeel(info.getClassName());
+							return;
+						}
+					}
+					UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+				} catch (Exception ignored) {
+					// Fall back to default Swing L&F if unavailable
+				}
 	}
 
 	private static Border createCardBorder(String title) {
