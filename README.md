@@ -117,31 +117,31 @@ After launching the final application, confirm that the main GUI appears and tha
 How to Use the Software:<br>
 This section explains how to use all major GUI functions.<br>
 
-1. View All Appointments (FR-1)
+1. View All Appointments (FR-1)<br>
 Click on "Appointments", then "View All Appointments". The list of registered appointments will be displayed along with the information associated with each appointment. When finished viewing, select the "Back" button to return to the appointment menu.
 
-2. Register Patient (FR-2)
-Click on "Appointments", then "New Appointment". Enter the owner's name, the patient's name, and select the patient's species, behavior, reason for visit, and available day. Check any boxes under "Additional Information" that apply to the patient. Once complete, click "Confirm Registration". A confirmation message will appear, and the appointment will be added to the appointment queue and patient records.
+2. Register Patient (FR-2)<br>
+Click on "Appointments", then "New Appointment". Enter the owner's name, the patient's name, and select the patient's species, behavior, reason for visit, and available day. Check any boxes under "Additional Information" that apply to the patient. Once complete, click "Confirm Registration". A confirmation message will appear, and the appointment will be added to the appointment queue and patient records.<br>
 
-3. View Veterinarian Records (FR-3)
-Click on "Manage Doctors". A list of all currently staffed veterinarians will be displayed, including their species experience, handled behaviors, availability, qualifications, and number of patients helped. Select the "Back" button to return to the main menu.
+3. View Veterinarian Records (FR-3)<br>
+Click on "Manage Doctors". A list of all currently staffed veterinarians will be displayed, including their species experience, handled behaviors, availability, qualifications, and number of patients helped. Select the "Back" button to return to the main menu.<br>
 
-4. Add Veterinarian (FR-4)
-Click on "Manage Doctors", then "Add Doctor". Enter the veterinarian's name and select their species experience, handled behaviors, and available days. Multiple options can be selected for each category. Check any applicable boxes for insurance, surgical qualifications, and dental qualifications. Click "Confirm" to add the veterinarian to the system and save their information to the external file.
+4. Add Veterinarian (FR-4)<br>
+Click on "Manage Doctors", then "Add Doctor". Enter the veterinarian's name and select their species experience, handled behaviors, and available days. Multiple options can be selected for each category. Check any applicable boxes for insurance, surgical qualifications, and dental qualifications. Click "Confirm" to add the veterinarian to the system and save their information to the external file.<br>
 
-5. Remove Veterinarian (FR-5)
-Click on "Manage Doctors", then "Remove Doctor". Select the veterinarian you wish to remove from the dropdown menu. Click "Remove Doctor", then select "Yes" in the confirmation window. The veterinarian will be removed from the system, and the external file will be updated.
+5. Remove Veterinarian (FR-5)<br>
+Click on "Manage Doctors", then "Remove Doctor". Select the veterinarian you wish to remove from the dropdown menu. Click "Remove Doctor", then select "Yes" in the confirmation window. The veterinarian will be removed from the system, and the external file will be updated.<br>
 
-6. Process Patient (FR-6)
-Click on "Process Patient". The information of the next patient in the appointment queue will be displayed. Click "Find Compatible Doctors" to identify veterinarians who can treat the patient. Select a veterinarian from the dropdown menu, then click "Process Patient". The patient's appointment will be removed from the queue, the selected veterinarian's patients-helped counter will increase, and the next patient's information will be displayed.
+6. Process Patient (FR-6)<br>
+Click on "Process Patient". The information of the next patient in the appointment queue will be displayed. Click "Find Compatible Doctors" to identify veterinarians who can treat the patient. Select a veterinarian from the dropdown menu, then click "Process Patient". The patient's appointment will be removed from the queue, the selected veterinarian's patients-helped counter will increase, and the next patient's information will be displayed.<br>
 
-If no compatible veterinarians are found, the patient cannot be processed until a compatible veterinarian is available.
+If no compatible veterinarians are found, the patient cannot be processed until a compatible veterinarian is available.<br>
 
-7. Remove Appointment (FR-7)
-Click on "Appointments", then "Remove Appointment". Enter the owner's name and the patient's name associated with the appointment you wish to remove. Click "Find Patient" to locate the appointment.
+7. Remove Appointment (FR-7)<br>
+Click on "Appointments", then "Remove Appointment". Enter the owner's name and the patient's name associated with the appointment you wish to remove. Click "Find Patient" to locate the appointment.<br>
 
-8. Search Patient Records (FR-8)
-Click on "Patient Records". Enter the owner's name and the patient's name, then click "Search Records". All matching appointment records will be displayed. If no matching records are found, the system will notify the user. Select the "Back" button to return to the main menu.
+8. Search Patient Records (FR-8)<br>
+Click on "Patient Records". Enter the owner's name and the patient's name, then click "Search Records". All matching appointment records will be displayed. If no matching records are found, the system will notify the user. Select the "Back" button to return to the main menu.<br>
 
 # Final UML Diagram
 Final UML File: (attach UML diagram here)<br>
@@ -162,22 +162,22 @@ VetGUI                   |  Provides the Swing interface for the completed appli
 
 # Testing Checklist
 Test ID/Requirement    |      Test Action      |        Expected Result          |      Actual Result / Status<br>
-TC-01 / FR-1	|Register two appointments and select View All Appointments.	|Both appointments are displayed. |	Both Show/Pass
-TC-02 / FR-2	| Register a patient named Max with owner John Smith and valid patient information.	|Patient is added to the queue and patient records. |Added to queue and records/Pass
-TC-03 / FR-3	|Select Manage Doctors.	|All currently staffed veterinarians and their information are displayed.	|all doctors in file are shown/Pass
-TC-04 / FR-4	|Add a veterinarian named Dr. Test with valid qualifications and availability.	|Veterinarian appears in the records and doctors.txt is updated.	|Dr.Test is shown and added to the File/Pass
-TC-05 / FR-5	|Select Dr. Test from Remove Doctor and confirm removal.	|Veterinarian is removed from the records and external file.|	Doctor is removed but requires a refresh of the list/Semi-Pass
-TC-06 / FR-6	|Find compatible doctors for the next patient, select one, and process the patient. |Patient leaves the queue and the selected doctor's counter increases by one.|Both happen and are updated/Pass
-TC-07 / FR-7	|Locate and remove an appointment using the owner and patient names.	|Selected appointment is removed from the queue.|	Pending
-TC-08 / FR-8	|Search for John Smith and Max after registering multiple visits.	|All matching appointment records are displayed.|	shows just the appointments of John Smith/Pass
+TC-01 / FR-1	|Register two appointments and select View All Appointments.	|Both appointments are displayed. |	Both Show/Pass<br>
+TC-02 / FR-2	| Register a patient named Max with owner John Smith and valid patient information.	|Patient is added to the queue and patient records. |Added to queue and records/Pass<br>
+TC-03 / FR-3	|Select Manage Doctors.	|All currently staffed veterinarians and their information are displayed.	|all doctors in file are shown/Pass<br>
+TC-04 / FR-4	|Add a veterinarian named Dr. Test with valid qualifications and availability.	|Veterinarian appears in the records and doctors.txt is updated.	|Dr.Test is shown and added to the File/Pass<br>
+TC-05 / FR-5	|Select Dr. Test from Remove Doctor and confirm removal.	|Veterinarian is removed from the records and external file.|	Doctor is removed but requires a refresh of the list/Semi-Pass<br>
+TC-06 / FR-6	|Find compatible doctors for the next patient, select one, and process the patient. |Patient leaves the queue and the selected doctor's counter increases by one.|Both happen and are updated/Pass<br>
+TC-07 / FR-7	|Locate and remove an appointment using the owner and patient names.	|Selected appointment is removed from the queue.|	Pending<br>
+TC-08 / FR-8	|Search for John Smith and Max after registering multiple visits.	|All matching appointment records are displayed.|	shows just the appointments of John Smith/Pass<br>
 
-Invalid-input testing
-TC-09 / FR-2	|Leave the owner's name blank and confirm registration.	|Error message appears and appointment is not created.|	Error is printed and not added/Pass
-TC-10 / FR-4	|Attempt to add a veterinarian without selecting species experience.|	Error message appears and veterinarian is not added.|	Error is Printed and not added/Pass
-TC-11 / FR-8	|Search for a nonexistent patient.|	No matching records message appears.|	Message appears/Pass
-TC-12 / FR-6	|Open Process Patient with an empty appointment queue.|	No patient is available and processing is disabled.|	Error is show/Pass
-TC-13 / FR-6	|Attempt to find doctors for a patient with no compatible veterinarians.|	No compatible doctors are found and processing is prevented.|	This happens and a new doctor must be made|hired /Pass
-TC-14 / FR-8	|Leave the patient name blank and select Search Records.|	Error message appears requesting the required information. |Error is printed/Pass
+Invalid-input testing<br>
+TC-09 / FR-2	|Leave the owner's name blank and confirm registration.	|Error message appears and appointment is not created.|	Error is printed and not added/Pass<br>
+TC-10 / FR-4	|Attempt to add a veterinarian without selecting species experience.|	Error message appears and veterinarian is not added.|	Error is Printed and not added/Pass<br>
+TC-11 / FR-8	|Search for a nonexistent patient.|	No matching records message appears.|	Message appears/Pass<br>
+TC-12 / FR-6	|Open Process Patient with an empty appointment queue.|	No patient is available and processing is disabled.|	Error is show/Pass<br>
+TC-13 / FR-6	|Attempt to find doctors for a patient with no compatible veterinarians.|	No compatible doctors are found and processing is prevented.|	This happens and a new doctor must be made|hired /Pass<br>
+TC-14 / FR-8	|Leave the patient name blank and select Search Records.|	Error message appears requesting the required information. |Error is printed/Pass<br>
 
 Testing Results:<br>
 Total Test Cases Executed: 14<br>
@@ -186,19 +186,19 @@ Failed: 1<br>
 Unresolved Issues: when attempting to find a doctor for a patient but no doctor works for them then the queue is frozen waiting for a new doctor to be hired to allow for the patient to get helped.<br>
 
 # Known Issues / Limitations
-1.Patients are temporary unlike doctors and are a run by run case.
-2.Appointments are made on a FIFO system so if there is a emergency they must still wait in the queue.
-3.If no compatible veterinarian is found for a patient, the appointment cannot be processed until a compatible veterinarian is available.
-4.Veterinarian records depend on an external text file. Missing or incorrectly formatted files may prevent veterinarian information from loading correctly.
+1.Patients are temporary unlike doctors and are a run by run case.<br>
+2.Appointments are made on a FIFO system so if there is a emergency they must still wait in the queue.<br>
+3.If no compatible veterinarian is found for a patient, the appointment cannot be processed until a compatible veterinarian is available.<br>
+4.Veterinarian records depend on an external text file. Missing or incorrectly formatted files may prevent veterinarian information from loading correctly.<br>
 
 
 # Future Enhancements
 In the future there are many enhancements we could make including but not limited to:
-payments.
-doctor ratings.
-a waiting time for doctors with more accurate real world time slots instead of just days.
-a ping to doctors alerting them of a appointment for them to know of a new appointment.
-a unique ID for patients allowing for a easier search instead of a name searching system.
+payments.<br>
+doctor ratings.<br>
+a waiting time for doctors with more accurate real world time slots instead of just days.<br>
+a ping to doctors alerting them of a appointment for them to know of a new appointment.<br>
+a unique ID for patients allowing for a easier search instead of a name searching system.<br>
 
 
 
@@ -209,7 +209,7 @@ Member Name        |                                    Contributions<br>
 Caitlyn Ly         |  Group Organization, Project Planning, UML Diagram, Veterinarian_Aid_BE, VetGUI, GenLL, Presentation<br>
 Sara Craig         |  Project Planning, Software Design, Veterinarian_Aid_BE, AppointmentQueue, README<br>
 Jacob Gomez        |  Initial Concept, Project Planning, Project Proposal, Patient_Info, Doctor_Info, Behavior, Species, Reason_For_Visit, Availability, AppointmentQueue<br>
-Noah Gallaway      |  Project Planning, Software Requirements, VetGUI, Presentation, README<br>
+Noah Gallaway      |  Project Planning, Software Requirements, Veterinarian_Aid_BE, VetGUI, Presentation, README<br>
 Kyle Crow          |  Part 1 Pre-Submission Revisions<br>
 Vaibhav Kone       |  Behavior, Species, Reason_For_Visit, Availability, Patient and Doctor Validation, File Handling, Backend Integration<br>
 Afshine Keshwani   |  Project Planning<br>
