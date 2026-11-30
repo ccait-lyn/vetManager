@@ -2,6 +2,7 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 import java.awt.*;
+import java.io.FileNotFoundException;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -41,6 +42,9 @@ public class VetGUI {
 	// Inputs and display area for the Patient Records search screen
 	private static JTextField searchOwnerName, searchPatientName;
 	private static JTextArea patientHistoryArea;
+	
+	// Inputs and display area for the Remove Appointments search screen
+	private static JTextArea foundPatientArea;
 
 	private static JComboBox<Species> speciesbox;
 	private static JComboBox<Behavior> behaviorbox;
@@ -49,6 +53,23 @@ public class VetGUI {
 	private static JCheckBox insurance, vaccinated, emergency;
 
 	public static void main(String[] args) {
+
+		try 
+		{
+			backend = new Veternarian_Aid_BE();
+		}
+		catch (IllegalStateException ex) 
+		{
+			JOptionPane.showMessageDialog(
+				null,
+				ex.getMessage(),
+				"Error Loading Records",
+				JOptionPane.ERROR_MESSAGE
+			);
+			return;
+		}
+
+
 		applyLookAndFeel();
 
 		// Creates the app window.
@@ -301,7 +322,7 @@ public class VetGUI {
 		JPanel foundPatientPanel = new JPanel(new BorderLayout());
 		foundPatientPanel.setBackground(SURFACE_BG);
 		foundPatientPanel.setBorder(createCardBorder("Found Patient"));
-		JTextArea foundPatientArea = new JTextArea(6, 25);
+		foundPatientArea = new JTextArea(6, 25);
 		foundPatientArea.setEditable(false);
 		foundPatientArea.setLineWrap(true);
 		foundPatientArea.setWrapStyleWord(true);
@@ -380,12 +401,24 @@ public class VetGUI {
 		doctorPanel.add(doctorScroll, BorderLayout.CENTER);
 		screen6.add(doctorPanel, BorderLayout.CENTER);
 
-		// BACK BUTTON
-		JButton backButtonP6 = new JButton("Back");
+
+		// DOCTOR BUTTONS
+		JButton backButtonP6 = new JButton("Back"); // Back button to return to the main menu
+		JButton addDoctorButton = new JButton("Add Doctor");
+		JButton removeDoctorButton = new JButton("Remove Doctor");
+
 		styleSecondaryButton(backButtonP6, ACTION_BTN_FONT);
+		styleSecondaryButton(addDoctorButton, ACTION_BTN_FONT);
+		styleSecondaryButton(removeDoctorButton, ACTION_BTN_FONT);
+
 		JPanel doctorButtonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 14, 4));
 		doctorButtonPanel.setBackground(APP_BG);
+
 		doctorButtonPanel.add(backButtonP6);
+		doctorButtonPanel.add(addDoctorButton);
+		doctorButtonPanel.add(removeDoctorButton);
+
+		
 		screen6.add(doctorButtonPanel, BorderLayout.SOUTH);
 
 		// SCREEN 7: Patient Records (search appointments by owner and patient name)
@@ -454,6 +487,166 @@ public class VetGUI {
 		searchButtonPanel.add(searchButton);
 		screen7.add(searchButtonPanel, BorderLayout.SOUTH); // searchButton still needs a listener that calls the backend search
 
+		//<----------------------- SCREEN 8: Adding New Doctor  ----------------------->
+		JPanel screen8 = new JPanel(new BorderLayout(15, 15));
+		screen8.setBackground(APP_BG);
+		screen8.setBorder(createScreenPadding());
+
+		JLabel pageTitleP8 = new JLabel("Add Doctor", SwingConstants.CENTER);
+		stylePageTitle(pageTitleP8);
+		screen8.add(pageTitleP8, BorderLayout.NORTH);
+
+		// DOCTOR NAME
+		JPanel doctorNamePanel = new JPanel(new BorderLayout(5, 5));
+		doctorNamePanel.setBackground(SURFACE_BG);
+
+		JLabel doctorNameLabel = new JLabel("Doctor Name:");
+		styleFieldLabel(doctorNameLabel);
+
+		JTextField doctorName = new JTextField();
+		styleTextField(doctorName);
+
+		doctorNamePanel.add(doctorNameLabel, BorderLayout.NORTH);
+		doctorNamePanel.add(doctorName, BorderLayout.CENTER);
+
+		// SPECIES
+		JPanel doctorSpeciesPanel = new JPanel(new GridLayout(0, 1));
+		doctorSpeciesPanel.setBackground(SURFACE_BG);
+		doctorSpeciesPanel.setBorder(createCardBorder("Species Experience"));
+
+		JCheckBox[] doctorSpecies = new JCheckBox[Species.values().length];
+
+		for (int i = 0; i < doctorSpecies.length; i++)
+		{
+			doctorSpecies[i] = new JCheckBox(Species.values()[i].toString());
+			styleCheckBox(doctorSpecies[i]);
+			doctorSpeciesPanel.add(doctorSpecies[i]);
+		}
+
+		// BEHAVIOR
+		JPanel doctorBehaviorPanel = new JPanel(new GridLayout(0, 1));
+		doctorBehaviorPanel.setBackground(SURFACE_BG);
+		doctorBehaviorPanel.setBorder(createCardBorder("Handled Behaviors"));
+
+		JCheckBox[] doctorBehaviors = new JCheckBox[Behavior.values().length];
+
+		for (int i = 0; i < doctorBehaviors.length; i++)
+		{
+			doctorBehaviors[i] = new JCheckBox(Behavior.values()[i].toString());
+			styleCheckBox(doctorBehaviors[i]);
+			doctorBehaviorPanel.add(doctorBehaviors[i]);
+		}
+
+		// AVAILABILITY
+		JPanel doctorAvailabilityPanel = new JPanel(new GridLayout(0, 1));
+		doctorAvailabilityPanel.setBackground(SURFACE_BG);
+		doctorAvailabilityPanel.setBorder(createCardBorder("Availability"));
+
+		JCheckBox[] doctorAvailability = new JCheckBox[Availability.values().length];
+
+		for (int i = 0; i < doctorAvailability.length; i++)
+		{
+			doctorAvailability[i] = new JCheckBox(Availability.values()[i].toString());
+			styleCheckBox(doctorAvailability[i]);
+			doctorAvailabilityPanel.add(doctorAvailability[i]);
+		}
+
+		// SELECTION PANEL
+		JPanel doctorSelectionPanel = new JPanel(new GridLayout(1, 3, 10, 10));
+		doctorSelectionPanel.setBackground(APP_BG);
+
+		doctorSelectionPanel.add(doctorSpeciesPanel);
+		doctorSelectionPanel.add(doctorBehaviorPanel);
+		doctorSelectionPanel.add(doctorAvailabilityPanel);
+
+		// CHECKBOXES
+		JPanel doctorCheckBoxPanel = new JPanel(new FlowLayout());
+		doctorCheckBoxPanel.setBackground(SURFACE_BG);
+		doctorCheckBoxPanel.setBorder(createCardBorder("Additional Information"));
+
+		JCheckBox doctorInsurance = new JCheckBox("Insurance");
+		JCheckBox surgeon = new JCheckBox("Surgeon");
+		JCheckBox dentist = new JCheckBox("Dentist");
+
+		styleCheckBox(doctorInsurance);
+		styleCheckBox(surgeon);
+		styleCheckBox(dentist);
+
+		doctorCheckBoxPanel.add(doctorInsurance);
+		doctorCheckBoxPanel.add(surgeon);
+		doctorCheckBoxPanel.add(dentist);
+
+		// CENTER PANEL
+		JPanel doctorCenterPanel = new JPanel(new BorderLayout(10, 10));
+		doctorCenterPanel.setBackground(APP_BG);
+
+		doctorCenterPanel.add(doctorNamePanel, BorderLayout.NORTH);
+		doctorCenterPanel.add(doctorSelectionPanel, BorderLayout.CENTER);
+		doctorCenterPanel.add(doctorCheckBoxPanel, BorderLayout.SOUTH);
+
+		screen8.add(doctorCenterPanel, BorderLayout.CENTER);
+
+		// CONFIRM BUTTON
+		JButton confirmDoctorButton = new JButton("Confirm Registration");
+		JButton backButtonP8 = new JButton("Back");
+
+		stylePrimaryButton(confirmDoctorButton, ACTION_BTN_FONT);
+		styleSecondaryButton(backButtonP8, ACTION_BTN_FONT);
+
+		JPanel doctorConfirmPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 14, 4));
+		doctorConfirmPanel.setBackground(APP_BG);
+
+		doctorConfirmPanel.add(backButtonP8);
+		doctorConfirmPanel.add(confirmDoctorButton);
+
+		screen8.add(doctorConfirmPanel, BorderLayout.SOUTH);
+
+		//<----------------------- SCREEN 9: Remove Doctor ----------------------->
+		JPanel screen9 = new JPanel(new BorderLayout(15, 15));
+		screen9.setBackground(APP_BG);
+		screen9.setBorder(createScreenPadding());
+
+		JLabel pageTitleP9 = new JLabel("Remove Doctor", SwingConstants.CENTER);
+		stylePageTitle(pageTitleP9);
+		screen9.add(pageTitleP9, BorderLayout.NORTH);
+
+		// INPUT PANEL
+		JPanel removeDoctorPanel = new JPanel(new BorderLayout(5, 5));
+		removeDoctorPanel.setBackground(SURFACE_BG);
+		removeDoctorPanel.setBorder(createCardBorder("Doctor Information"));
+
+		JLabel removeDoctorLabel = new JLabel("Doctor Name:");
+		styleFieldLabel(removeDoctorLabel);
+
+		JTextField removeDoctorName = new JTextField();
+		styleTextField(removeDoctorName);
+
+		removeDoctorPanel.add(removeDoctorLabel, BorderLayout.NORTH);
+		removeDoctorPanel.add(removeDoctorName, BorderLayout.CENTER);
+
+		JPanel removeDoctorCenterPanel = new JPanel(new BorderLayout());
+		removeDoctorCenterPanel.setBackground(APP_BG);
+		removeDoctorCenterPanel.add(removeDoctorPanel, BorderLayout.NORTH);
+
+		screen9.add(removeDoctorCenterPanel, BorderLayout.CENTER);
+
+		// BUTTONS
+		JButton confirmRemoveDoctor = new JButton("Remove Doctor");
+		JButton backButtonP9 = new JButton("Back");
+
+		stylePrimaryButton(confirmRemoveDoctor, ACTION_BTN_FONT);
+		styleSecondaryButton(backButtonP9, ACTION_BTN_FONT);
+
+		JPanel removeDoctorButtonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 14, 4));
+		removeDoctorButtonPanel.setBackground(APP_BG);
+
+		removeDoctorButtonPanel.add(backButtonP9);
+		removeDoctorButtonPanel.add(confirmRemoveDoctor);
+
+		screen9.add(removeDoctorButtonPanel, BorderLayout.SOUTH);
+
+		
+
 		// ACTIONLISTENER SECTION
 		P1B1.addActionListener(e -> cardLayout.show(mainPanel, "Screen2"));
 		P1B3.addActionListener(e -> {
@@ -471,7 +664,11 @@ public class VetGUI {
 		backButtonP7.addActionListener(e -> cardLayout.show(mainPanel, "Screen1"));
     searchButton.addActionListener(e -> displayPatientHistory());
 		P2B1.addActionListener(e -> cardLayout.show(mainPanel, "Screen3"));
-		P2B2.addActionListener(e -> cardLayout.show(mainPanel, "Screen4"));
+		P2B2.addActionListener(e -> {
+			clearRemovePatientFields();
+			cardLayout.show(mainPanel, "Screen4");
+		});
+		FindButton.addActionListener(e -> findPatient());
 		P2B3.addActionListener(e -> {
 			refreshRegisteredAppointments();
 			cardLayout.show(mainPanel, "Screen5");
@@ -487,32 +684,155 @@ public class VetGUI {
 			}
 		});
 
-		// Adds the screens to the mainPanel so if you need to add more menus put them here.
-		mainPanel.add(screen1, "Screen1");
-		mainPanel.add(screen2, "Screen2");
-		mainPanel.add(screen3, "Screen3");
-		mainPanel.add(screen4, "Screen4");
-		mainPanel.add(screen5, "Screen5");
-		mainPanel.add(screen6, "Screen6");
-		mainPanel.add(screen7, "Screen7");
+		//ADD DOCTOR EVENTS
 
-		// These dont need to be tuched just a closing and opening of the panel.
-		frame.add(mainPanel);
-		frame.setVisible(true);
-	}
+		addDoctorButton.addActionListener(e ->
+			cardLayout.show(mainPanel, "Screen8"));
 
-	private static void applyLookAndFeel() {
-		try {
-			for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
-				if ("Nimbus".equals(info.getName())) {
-					UIManager.setLookAndFeel(info.getClassName());
-					return;
+		removeDoctorButton.addActionListener(e ->
+			cardLayout.show(mainPanel, "Screen9"));
+
+		backButtonP8.addActionListener(e ->
+			cardLayout.show(mainPanel, "Screen6"));
+
+		backButtonP9.addActionListener(e ->
+			cardLayout.show(mainPanel, "Screen6"));
+
+		confirmDoctorButton.addActionListener(e -> {
+
+			Set<Species> selectedSpecies = new HashSet<>();
+			Set<Behavior> selectedBehaviors = new HashSet<>();
+			Set<Availability> selectedDays = new HashSet<>();
+
+			for (int i = 0; i < doctorSpecies.length; i++)
+			{
+				if (doctorSpecies[i].isSelected())
+				{
+					selectedSpecies.add(Species.values()[i]);
 				}
 			}
-			UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-		} catch (Exception ignored) {
-			// Fall back to default Swing L&F if unavailable
-		}
+
+			for (int i = 0; i < doctorBehaviors.length; i++)
+			{
+				if (doctorBehaviors[i].isSelected())
+				{
+					selectedBehaviors.add(Behavior.values()[i]);
+				}
+			}
+
+			for (int i = 0; i < doctorAvailability.length; i++)
+			{
+				if (doctorAvailability[i].isSelected())
+				{
+					selectedDays.add(Availability.values()[i]);
+				}
+			}
+
+			try
+			{
+				Doctor_Info doctor = new Doctor_Info(
+					doctorName.getText().trim(),
+					selectedSpecies,
+					selectedBehaviors,
+					selectedDays,
+					doctorInsurance.isSelected(),
+					surgeon.isSelected(),
+					dentist.isSelected()
+				);
+
+				backend.addDoctor(doctor);
+
+				JOptionPane.showMessageDialog(null, "Doctor added successfully.");
+				
+				doctorName.setText("");
+
+				for (int i = 0; i < doctorSpecies.length; i++)
+				{
+				    doctorSpecies[i].setSelected(false);
+				}
+
+				for (int i = 0; i < doctorBehaviors.length; i++)
+				{
+				    doctorBehaviors[i].setSelected(false);
+				}
+
+				for (int i = 0; i < doctorAvailability.length; i++)
+				{
+				    doctorAvailability[i].setSelected(false);
+				}
+
+				doctorInsurance.setSelected(false);
+				surgeon.setSelected(false);
+				dentist.setSelected(false);
+
+				refreshDoctorRecords();
+				cardLayout.show(mainPanel, "Screen6");
+
+			} catch (IllegalArgumentException ex)
+			{
+				JOptionPane.showMessageDialog(null, ex.getMessage());
+
+			} catch (FileNotFoundException ex)
+			{
+				refreshDoctorRecords();
+				JOptionPane.showMessageDialog(null,
+					"Doctor added, but file could not be saved.");
+			}
+		});
+
+		confirmRemoveDoctor.addActionListener(e -> {
+
+			try
+			{
+				if (backend.removeDoctor(removeDoctorName.getText().trim()))
+				{
+					JOptionPane.showMessageDialog(null, "Doctor removed successfully.");
+
+					removeDoctorName.setText("");
+					refreshDoctorRecords();
+					cardLayout.show(mainPanel, "Screen6");
+				}
+				else
+				{
+					JOptionPane.showMessageDialog(null, "Doctor not found.");
+				}
+
+			} catch (FileNotFoundException ex)
+			{
+				refreshDoctorRecords();
+				JOptionPane.showMessageDialog(null,
+					"Doctor removed, but file could not be saved.");
+			}
+		});
+
+				// Adds the screens to the mainPanel so if you need to add more menus put them here.
+				mainPanel.add(screen1, "Screen1");
+				mainPanel.add(screen2, "Screen2");
+				mainPanel.add(screen3, "Screen3");
+				mainPanel.add(screen4, "Screen4");
+				mainPanel.add(screen5, "Screen5");
+				mainPanel.add(screen6, "Screen6");
+				mainPanel.add(screen7, "Screen7");
+				mainPanel.add(screen8, "Screen8");
+				mainPanel.add(screen9, "Screen9");
+
+				// These dont need to be tuched just a closing and opening of the panel.
+				frame.add(mainPanel);
+				frame.setVisible(true);
+			}
+
+			private static void applyLookAndFeel() {
+				try {
+					for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+						if ("Nimbus".equals(info.getName())) {
+							UIManager.setLookAndFeel(info.getClassName());
+							return;
+						}
+					}
+					UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
+				} catch (Exception ignored) {
+					// Fall back to default Swing L&F if unavailable
+				}
 	}
 
 	private static Border createCardBorder(String title) {
@@ -626,11 +946,71 @@ public class VetGUI {
 			// Patient_Info's setters throw this for blank names or missing selections.
 			JOptionPane.showMessageDialog(null, ex.getMessage(), "Invalid Input", JOptionPane.ERROR_MESSAGE);
 			return false;
+		} catch (FileNotFoundException ex) {
+			// The appointment was still added to the queue and records; only the file save failed.
+			JOptionPane.showMessageDialog(null,
+				"Appointment added for " + patientName.getText().trim() + ", but the file could not be saved.");
+			clearNewPatientForm();
+			return true;
 		}
 
 		JOptionPane.showMessageDialog(null, "Appointment added for " + patientName.getText().trim() + ".");
 		clearNewPatientForm();
 		return true;
+	}
+	
+	// Reads the patient and owner name and searches for it
+	// Returns false if incorrect input or no matches found
+	// Returns true if match is found and prompts the user to either delete the appointment thats previewed or cancel operation
+	private static boolean findPatient() {
+		String owner = removeOwnerName.getText().trim();
+		String patient = removePatientName.getText().trim();
+
+		if (owner.isEmpty() || patient.isEmpty()) {
+			foundPatientArea.setText("Please enter both an owner name and a patient name.");
+		    return false;
+		}
+		
+		Patient_Info match = backend.findFirstMatch(owner, patient);
+		if (match == null) {
+			foundPatientArea.setText("No appointment matches found");
+		    return false;
+		}
+		
+		foundPatientArea.setText(match.toString());
+		
+		int choice = JOptionPane.showConfirmDialog(
+	            null,
+	            "Do you want to delete this appointment?",
+	            "Confirm Deletion",
+	            JOptionPane.YES_NO_OPTION
+	    );
+		
+		if (choice == JOptionPane.YES_OPTION) {
+			try {
+				boolean removed = backend.removeFirstMatch(owner, patient);
+		        if (removed) {
+		        	JOptionPane.showMessageDialog(null, "Appointment removed for " + patient + ".");
+		            clearRemovePatientFields();
+		        } else {
+		        	JOptionPane.showMessageDialog(null, "Could not remove the appointment.");
+		        }
+			} catch (FileNotFoundException ex) {
+				// The appointment was removed from the queue; only saving queue.txt failed.
+				JOptionPane.showMessageDialog(null,
+					"Appointment removed for " + patient + ", but the queue file could not be saved.");
+				clearRemovePatientFields();
+			}
+		}
+		
+		return true;
+	}
+	
+	// Resets the remove patient page so that it starts blank when opened
+	private static void clearRemovePatientFields() {
+		removeOwnerName.setText("");
+        removePatientName.setText("");
+        foundPatientArea.setText("");
 	}
 
 	// Resets the New Patient form so the next entry starts blank.
@@ -648,7 +1028,7 @@ public class VetGUI {
 
 	// Fills the Registered screen's display area with every stored appointment.
 	private static void refreshRegisteredAppointments() {
-		GenLL<Patient_Info> records = backend.getPatientRecords();
+		GenLL<Patient_Info> records = backend.getAppointmentQueueRecords();
 
 		if (records.size() == 0) {
 			registeredArea.setText("No appointments are currently registered.");
@@ -683,8 +1063,36 @@ public class VetGUI {
 		doctorArea.setCaretPosition(0);
 	}
 
+  // displayPatientHistory(): Searches for patient records matching the owner and patient name, then displays them in the Appointment History box.
   private static void displayPatientHistory()
   {
-      
+    String owner = searchOwnerName.getText();
+    String patient = searchPatientName.getText();
+
+    // Trim only for the empty check (the backend method trims whitespace off).
+    if (owner.trim().isEmpty() || patient.trim().isEmpty())
+    {
+      patientHistoryArea.setText("Please enter both an owner name and a patient name.");
+      return;
+    }
+
+    // Calls the backend method to search for the patient's history and stores it in the GenLL 'history'.
+    GenLL<Patient_Info> history = backend.searchPatientRecords(owner, patient); 
+
+    if (history.size() == 0)
+    {
+      patientHistoryArea.setText("No appointment history found for " + patient.trim() + ".");
+      return;
+    }
+
+    patientHistoryArea.setText(""); // Clear any results from a previous search.
+
+    // Display the appointment history of the patient.
+    for (int i = 0; i < history.size(); i++)
+    {
+      patientHistoryArea.append("Appointment #" + (i + 1) + "\n");
+      patientHistoryArea.append(history.get(i).toString() + "\n\n");
+    }
+    patientHistoryArea.setCaretPosition(0); // Scrolls back to the top.
   }
 }
