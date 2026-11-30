@@ -99,6 +99,66 @@ public class AppointmentQueue {
 			current= current.next;
 		}
 	}
+	    // Returns all currently active appointments.
+    public GenLL<Patient_Info> getActiveAppointments() {
+        GenLL<Patient_Info> appointments = new GenLL<>();
+        Node current = head;
+
+        while (current != null) {
+            appointments.add(current.patient);
+            current = current.next;
+        }
+
+        return appointments;
+    }
+
+    // Finds an active appointment by owner and patient name.
+    public Patient_Info findAppointment(String owner, String patient) {
+        Node current = head;
+
+        while (current != null) {
+            if (current.patient.getOwnerName().equalsIgnoreCase(owner)
+                    && current.patient.getPatientName().equalsIgnoreCase(patient)) {
+                return current.patient;
+            }
+
+            current = current.next;
+        }
+
+        return null;
+    }
+
+    // Cancels the selected appointment without deleting patient history.
+    public boolean cancelAppointment(Patient_Info appointment) {
+        if (appointment == null) {
+            return false;
+        }
+
+        Node current = head;
+        Node previous = null;
+
+        while (current != null) {
+            if (current.patient == appointment) {
+                if (previous == null) {
+                    head = current.next;
+                } else {
+                    previous.next = current.next;
+                }
+
+                if (current == tail) {
+                    tail = previous;
+                }
+
+                size--;
+                return true;
+            }
+
+            previous = current;
+            current = current.next;
+        }
+
+        return false;
+    }
 	
 }
 
