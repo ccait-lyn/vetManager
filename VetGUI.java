@@ -354,6 +354,12 @@ public class VetGUI {
 		JButton backButtonP5 = new JButton("Back");
 		styleSecondaryButton(backButtonP5, ACTION_BTN_FONT);
 		JPanel registeredButtonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 14, 4));
+		        JButton processNextButton =
+                new JButton("Process Next Appointment");
+
+        stylePrimaryButton(processNextButton, ACTION_BTN_FONT);
+
+        registeredButtonPanel.add(processNextButton);
 		registeredButtonPanel.setBackground(APP_BG);
 		registeredButtonPanel.add(backButtonP5);
 		screen5.add(registeredButtonPanel, BorderLayout.SOUTH);
@@ -469,6 +475,33 @@ public class VetGUI {
 			cardLayout.show(mainPanel, "Screen7");
 		});
 		backButtonP7.addActionListener(e -> cardLayout.show(mainPanel, "Screen1"));
+		        searchButton.addActionListener(e -> {
+            try {
+                GenLL<Patient_Info> results =
+                        backend.searchPatientHistory(
+                                searchOwnerName.getText(),
+                                searchPatientName.getText());
+
+                patientHistoryArea.setText("");
+
+                if (results.size() == 0) {
+                    patientHistoryArea.setText(
+                            "No patient records found.");
+                } else {
+                    for (int i = 0; i < results.size(); i++) {
+                        patientHistoryArea.append(
+                                "Visit #" + (i + 1) + "\n");
+                        patientHistoryArea.append(
+                                results.get(i).toString() + "\n\n");
+                    }
+                }
+
+                patientHistoryArea.setCaretPosition(0);
+
+            } catch (IllegalArgumentException ex) {
+                patientHistoryArea.setText(ex.getMessage());
+            }
+        });
 		P2B1.addActionListener(e -> cardLayout.show(mainPanel, "Screen3"));
 		P2B2.addActionListener(e -> cardLayout.show(mainPanel, "Screen4"));
 		P2B3.addActionListener(e -> {
@@ -477,8 +510,71 @@ public class VetGUI {
 		});
 		P2B4.addActionListener(e -> cardLayout.show(mainPanel, "Screen1"));
 		backButtonP5.addActionListener(e -> cardLayout.show(mainPanel, "Screen2"));
+		        processNextButton.addActionListener(e -> {
+            if (backend.getActiveAppointments().size() == 0) {
+                JOptionPane.showMessageDialog(
+                        frame, "No appointments to process.");
+                return;
+            }
+
+            int choice = JOptionPane.showConfirmDialog(
+                    frame,
+                    "Process the next appointment?",
+                    "Confirm Processing",
+                    JOptionPane.YES_NO_OPTION);
+
+            if (choice == JOptionPane.YES_OPTION) {
+                Patient_Info processed =
+                        backend.removeNextAppointment();
+
+                if (processed != null) {
+                    JOptionPane.showMessageDialog(
+                            frame,
+                            "Appointment processed for "
+                                    + processed.getPatientName());
+
+                    refreshRegisteredAppointments();
+                }
+            }
+        });
 		backButtonP3.addActionListener(e -> cardLayout.show(mainPanel, "Screen2"));
 		backButtonP4.addActionListener(e -> cardLayout.show(mainPanel, "Screen2"));
+		        FindButton.addActionListener(e -> {
+            try {
+                Patient_Info appointment = backend.findAppointment(
+                        removeOwnerName.getText(),
+                        removePatientName.getText());
+
+                if (appointment == null) {
+                    foundPatientArea.setText(
+                            "No active appointment found.");
+                    return;
+                }
+
+                foundPatientArea.setText(appointment.toString());
+
+                int choice = JOptionPane.showConfirmDialog(
+                        frame,
+                        "Cancel this appointment?",
+                        "Confirm Cancellation",
+                        JOptionPane.YES_NO_OPTION);
+
+                if (choice == JOptionPane.YES_OPTION) {
+                    if (backend.cancelAppointment(appointment)) {
+                        foundPatientArea.setText(
+                                "Appointment cancelled successfully.");
+
+                        removeOwnerName.setText("");
+                        removePatientName.setText("");
+
+                        refreshRegisteredAppointments();
+                    }
+                }
+
+            } catch (IllegalArgumentException ex) {
+                foundPatientArea.setText(ex.getMessage());
+            }
+        });
 		confirmButton.addActionListener(e -> {
 			// Only leave the form if the patient was actually added.
 			if (addPatientFromForm()) {
@@ -647,7 +743,7 @@ public class VetGUI {
 
 	// Fills the Registered screen's display area with every stored appointment.
 	private static void refreshRegisteredAppointments() {
-		GenLL<Patient_Info> records = backend.getAppointmentRecords();
+    GenLL<Patient_Info> records = backend.getActiveAppointments();
 
 		if (records.size() == 0) {
 			registeredArea.setText("No appointments are currently registered.");
