@@ -23,7 +23,7 @@ Course: CSE 1325 - Object Oriented Programming<br>
 Group Number: 1<br>
 Course Section: 003<br>
 Team Name: VETPET<br>
-Submission Date: (To be updated before submitting)<br>
+Submission Date: December 1, 2026<br>
 Team Members: Caitlyn Ly, Sara Craig, Afshine Keshwani, Ethan Ngo, Jacob Gomez, Kyle Crow, Noah Gallaway, Vaibhav Kone<br>
 
 # 2. Project Overview
@@ -67,9 +67,9 @@ FR-8            |      Veternarian_Aid_BE.getAppointmentRecords()          |    
 Component             |              Requirement<br>
 Programming Language  |  Java<br>
 Java Development Kit  |  JDK 17<br>
-IDE                   |  Eclipse IDE for Java Developers<br>
+IDE                   |  Eclipse IDE for Java Developers, VS Code<br>
 GUI Framework         |  Swing<br>
-Operating System      |  Tested in Windows 11, (insert other versions here)<br>
+Operating System      |  Tested in Windows 11, MacOS 27 Golden Gate<br>
 External Libraries    |  None<br>
 
 Main Java Classes:<br>
@@ -144,7 +144,7 @@ Click on "Appointments", then "Remove Appointment". Enter the owner's name and t
 Click on "Patient Records". Enter the owner's name and the patient's name, then click "Search Records". All matching appointment records will be displayed. If no matching records are found, the system will notify the user. Select the "Back" button to return to the main menu.<br>
 
 # 7. Final UML Diagram
-Final UML File: (attach UML diagram here)<br>
+Final UML File: Group1_FinalUML.pdf (can be found in the .zip file of the project submission)<br>
 
 Major Classes and Relationships:<br>
 Class / Component        |                  Relationship or Responsibility<br>
