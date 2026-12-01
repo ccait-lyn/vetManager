@@ -1,21 +1,19 @@
 # Vet Manager
-Manages scheduling for a veterinary hospital. Adds and removes patient records and appointments as needed by the veterinary receptionist(s). Features queues, linked lists, and enumerator Java/Object Oriented Programming concepts. Also demonstrates interfaces, exception handling, and appointment management operations.
+Manages scheduling for a veterinary hospital. Adds and removes patient records and appointments as needed by the veterinary receptionist(s). Demonstrates Java object-oriented programming concepts such as queues, linked lists, and enumerators. Also demonstrates interfaces, exception handling, and appointment management operations.
 
 # Table of Contents
 1. Project Title and Team Information<br>
 2. Project Overview<br>
-3. Key Features and Core Functions<br>
+3. Key Features / Core Functions<br>
 4. Software Requirements<br>
 5. Getting Started / Installation and Operating Instructions<br>
-6. Final UML Diagram<br>
-7. Testing Checklist<br>
-8. Known Issues / Limitations<br>
-9. Future Enhancements<br>
-10. Team Credits<br>
-11. Development Records<br>
-12. Bugs / Technical Problems Log<br>
-13. Design Changes from Part 1<br>
-14. References<br>
+6. How to Use the Software<br>
+7. Final UML Diagram<br>
+8. Testing Checklist<br>
+9. Known Issues / Limitations<br>
+10. Future Enhancements<br>
+11. Team Credits<br>
+12. References<br>
 
 # 1. Project Title and Team Information
 **Project Title:** Veterinary Scheduling and Processing System<br>
@@ -27,30 +25,30 @@ Manages scheduling for a veterinary hospital. Adds and removes patient records a
 **Team Members:** Caitlyn Ly, Sara Craig, Afshine Keshwani, Ethan Ngo, Jacob Gomez, Kyle Crow, Noah Gallaway, Vaibhav Kone<br>
 
 # 2. Project Overview
-The **Veterinary Scheduling and Processing System (VSPS)** is a database management system that allows users to create patient records, schedule and remove appointments, assign patients to veterinarians, and add or remove veterinarians. The system allows veterinary receptionists to record and access patient information, appointment history, Insurance coverage, reasons for visits, and appointment availability. Once the information is recorded, the system will match the patient with a veterinarian based on their schedule, specialty, and other patient requirements. Emergency cases will by-pass needed information if immediate care is needed. The purpose of the VSPS is to provide a simple interface for veterinary receptionists to manage records ,coordinate appointments, and improve the efficiency of over all operations.<br>
+The **Veterinary Scheduling and Processing System (VSPS)** is a database management system that allows users to create patient records, schedule and remove appointments, assign patients to veterinarians, and add or remove veterinarians. The system allows veterinary receptionists to record and access patient information, appointment history, insurance coverage, reasons for visits, and appointment availability. Once the information is recorded, the system will match the patient with a veterinarian based on their schedule, specialty, and other patient requirements. Emergency cases will bypass required information if immediate care is needed. The purpose of the VSPS is to provide a simple interface for veterinary receptionists to manage records, coordinate appointments, and improve the efficiency of overall operations.<br>
 
 **Main Java Concepts:**<br>
 1. **Classes / Objects:** Patient_Info, Doctor_Info, Veternarian_Aid_BE, and other supporting classes manage the different components of the program.<br>
 2. **Constructors:** Patient records are initialized with the needed information.<br>
 3. **Enumerators:** Store all fixed-value fields of patient records.<br>
 4. **Linked Lists:** Hold patient records.<br>
-5. **Queues:** Stores appointments in order of FIFO.<br>
+5. **Queues:** Stores appointments in FIFO order.<br>
 6. **Exception Handling:** Ensures valid user inputs.<br>
 7. **File Handling:** Enables the use of an external file to store data.<br>
 8. **GUI / Event Handling:** Provides an easy-to-use interface for the user(s) to interact with.<br>
 9. **Encapsulation:** Uses private variables, getters, and setters to control access to patient and veterinarian information.
-10. **Input Validation:** Checks user input and provides appropriate feedback when required information is missing or invalid
+10. **Input Validation:** Checks user input and provides appropriate feedback when required information is missing or invalid.
 
 # 3. Key Features / Core Functions
 *Requirement     |           Function                 |                 Description*<br>
-**FR-1**            |       View All Appointments()      |       Displays all currently stored in appointment queue.<br>
+**FR-1**            |       View All Appointments()      |       Displays all appointments currently stored in the appointment queue.<br>
 **FR-2**            |       Register Patient()           |       Creates a new patient record and adds it to the appointment queue and the patient records.<br>
 **FR-3**            |       View Veterinarian Records()  |       Displays all currently staffed veterinarians and their info.<br>
-**FR-4**            |       	Add Veterinarian()         |       Adds a new veterinarian to the veterinarians records and updates the external file.<br>
+**FR-4**            |       	Add Veterinarian()         |       Adds a new veterinarian to the veterinarian records and updates the external file.<br>
 **FR-5**            |       	Remove Veterinarian	()     |       Removes a veterinarian from the veterinarian records and updates the external file.<br>
-**FR-6**            |       Processing patients()        |       Displays the patient with the next appointment and identifies a compatible veterinarian then clears the appointment allowing for the next appointment to be seleced.<br>
-**FR-7**            |       remove Appointment()         |       Removes the Appointment from the queue after asking for the correct information.<br>
-**FR-8**            |      Search Patient Records.()     |       serches for a slected patient then displays all appointment records of that patient.<br>
+**FR-6**            |       Processing Patients()        |       Displays the patient with the next appointment and identifies a compatible veterinarian, then clears the appointment, allowing for the next appointment to be selected.<br>
+**FR-7**            |       Remove Appointment()         |       Removes the appointment from the queue after asking for the correct information.<br>
+**FR-8**            |      Search Patient Records()     |       Searches for a selected patient then displays all appointment records of that patient.<br>
 
 **Requirements-to-Implementation Mapping:**<br>
 *Requirement     |               Supporting Class/ Method             |          GUI Access*<br>
@@ -59,7 +57,7 @@ The **Veterinary Scheduling and Processing System (VSPS)** is a database managem
 **FR-3**            |       Veternarian_Aid_BE.getDoctorRecords()        |     	Veterinarian Records<br>
 **FR-4**            |       Veternarian_Aid_BE.addDoctor()               |    Manage Doctors -> Add Doctor<br>
 **FR-5**            |       Veternarian_Aid_BE.removeDoctor()            |     Manage Doctors -> Remove Doctor<br>
-**FR-6**            |      Veternarian_Aid_BE.assignNextPatient  |     Process Patient<br>
+**FR-6**            |      Veternarian_Aid_BE.assignNextPatient()  |     Process Patient<br>
 **FR-7**            |       Veternarian_Aid_BE.removeAppointment()   |     Remove Appointment<br>
 **FR-8**            |      Veternarian_Aid_BE.getAppointmentRecords()          |     Patient Records<br>
 
@@ -69,18 +67,19 @@ Programming Language  |  Java<br>
 Java Development Kit  |  JDK 17<br>
 IDE                   |  Eclipse IDE for Java Developers, VS Code<br>
 GUI Framework         |  Swing<br>
-Operating System      |  Tested in Windows 11, MacOS 27 Golden Gate<br>
+Operating System      |  Tested in Windows 11, macOS 27 Golden Gate<br>
 External Libraries    |  None<br>
 
 **Main Java Classes:**<br>
-Class / Interface        |                            Responsibility<br>
-**Doctor_Info**              |  Represents a doctor currently employed at the veterinarian hospital<br>
-**Patient_Info**             |  Represents an animal patient at the veterinarian hospital<br>
+*Class / Interface        |                            Responsibility*<br>
+**Doctor_Info**              |  Represents a doctor currently employed at the veterinary hospital<br>
+**Patient_Info**             |  Represents an animal patient at the veterinary hospital<br>
 **Availability**             |  Stores days that the hospital is open<br>
 **Behavior**                 |  Stores common animal patient behaviors<br>
 **Species**                  |  Stores the species of animals that the hospital admits<br>
-**ReasonForVisit**           |  Stores the common reasons for admission to the hospital<br>
+**reasonForVisit**           |  Stores the common reasons for admission to the hospital<br>
 **DoctorFileHandler**        |  Provides methods relating to the external file storing the doctor information<br>
+**PatientFileHandler**       |  Provides methods for saving and loading patient records and the appointment queue to and from external files<br>
 **AppointmentQueue**         |  Provides methods for the appointment queue<br>
 **GenLL**                    |  Provides methods for storing patient records in linked list<br>
 **Veternarian_Aid_BE**       |  Provides functions for the front end<br>
@@ -146,13 +145,14 @@ Click on "Patient Records". Enter the owner's name and the patient's name, then 
 
 **Major Classes and Relationships:**<br>
 *Class / Component        |                  Relationship or Responsibility*<br>
-Doctor_Info              |  Represents a doctor currently employed at the veterinarian hospital<br>
-Patient_Info             |  Represents an animal patient at the veterinarian hospital<br>
+Doctor_Info              |  Represents a doctor currently employed at the veterinary hospital<br>
+Patient_Info             |  Represents an animal patient at the veterinary hospital<br>
 Availability             |  Stores days that the hospital is open<br>
 Behavior                 |  Stores common animal patient behaviors<br>
 Species                  |  Stores the species of animals that the hospital admits<br>
-ReasonForVisit           |  Stores the common reasons for admission to the hospital<br>
+reasonForVisit           |  Stores the common reasons for admission to the hospital<br>
 DoctorFileHandler        |  Provides methods relating to the external file storing the doctor information<br>
+PatientFileHandler       |  Provides methods for saving and loading patient records and the appointment queue to and from external files<br>
 AppointmentQueue         |  Provides methods for the appointment queue<br>
 GenLL                    |  Provides methods for storing patient records in linked list<br>
 Veternarian_Aid_BE       |  Provides functions for the front end<br>
@@ -162,8 +162,8 @@ VetGUI                   |  Provides the Swing interface for the completed appli
 *Test ID/Requirement    |      Test Action      |        Expected Result          |      Actual Result / Status*<br>
 **TC-01 / FR-1**	|Register two appointments and select View All Appointments.	|Both appointments are displayed. |	Both Show/Pass<br>
 **TC-02 / FR-2**	| Register a patient named Max with owner John Smith and valid patient information.	|Patient is added to the queue and patient records. |Added to queue and records/Pass<br>
-**TC-03 / FR-3**	|Select Manage Doctors.	|All currently staffed veterinarians and their information are displayed.	|all doctors in file are shown/Pass<br>
-**TC-04 / FR-4**	|Add a veterinarian named Dr. Test with valid qualifications and availability.	|Veterinarian appears in the records and doctors.txt is updated.	|Dr.Test is shown and added to the File/Pass<br>
+**TC-03 / FR-3**	|Select Manage Doctors.	|All currently staffed veterinarians and their information are displayed.	|All doctors in file are shown/Pass<br>
+**TC-04 / FR-4**	|Add a veterinarian named Dr. Test with valid qualifications and availability.	|Veterinarian appears in the records and doctors.txt is updated.	|Dr. Test is shown and added to the file/Pass<br>
 **TC-05 / FR-5**	|Select Dr. Test from Remove Doctor and confirm removal.	|Veterinarian is removed from the records and external file.|	Doctor is removed but requires a refresh of the list/Semi-Pass<br>
 **TC-06 / FR-6**	|Find compatible doctors for the next patient, select one, and process the patient. |Patient leaves the queue and the selected doctor's counter increases by one.|Both happen and are updated/Pass<br>
 **TC-07 / FR-7**	|Locate and remove an appointment using the owner and patient names.	|Selected appointment is removed from the queue.|	Pending<br>
@@ -171,43 +171,46 @@ VetGUI                   |  Provides the Swing interface for the completed appli
 
 **Invalid-input Testing**<br>
 **TC-09 / FR-2**	|Leave the owner's name blank and confirm registration.	|Error message appears and appointment is not created.|	Error is printed and not added/Pass<br>
-**TC-10 / FR-4**	|Attempt to add a veterinarian without selecting species experience.|	Error message appears and veterinarian is not added.|	Error is Printed and not added/Pass<br>
+**TC-10 / FR-4**	|Attempt to add a veterinarian without selecting species experience.|	Error message appears and veterinarian is not added.|	Error is printed and not added/Pass<br>
 **TC-11 / FR-8**	|Search for a nonexistent patient.|	No matching records message appears.|	Message appears/Pass<br>
-**TC-12 / FR-6**	|Open Process Patient with an empty appointment queue.|	No patient is available and processing is disabled.|	Error is show/Pass<br>
-**TC-13 / FR-6**	|Attempt to find doctors for a patient with no compatible veterinarians.|	No compatible doctors are found and processing is prevented.|	This happens and a new doctor must be made|hired /Pass<br>
+**TC-12 / FR-6**	|Open Process Patient with an empty appointment queue.|	No patient is available and processing is disabled.|	Error is shown/Pass<br>
+**TC-13 / FR-6**	|Attempt to find doctors for a patient with no compatible veterinarians.|	No compatible doctors are found and processing is prevented.|	This happens and a new doctor must be made/hired/Pass<br>
 **TC-14 / FR-8**	|Leave the patient name blank and select Search Records.|	Error message appears requesting the required information. |Error is printed/Pass<br>
 
 **Testing Results:**<br>
-**Total Test Cases Executed:** 14<br>
-**Passed:** 13<br>
-**Failed:** 1<br>
-**Unresolved Issues:** when attempting to find a doctor for a patient but no doctor works for them then the queue is frozen waiting for a new doctor to be hired to allow for the patient to get helped.<br>
+**Total Test Cases:** 14<br>
+**Executed:** 13<br>
+**Passed:** 12<br>
+**Semi-Pass:** 1<br>
+**Failed:** 0<br>
+**Pending:** 1<br>
+**Unresolved Issues:** When no doctor is compatible with the next patient, the queue is blocked until a compatible doctor is hired.<br>
 
 # 9. Known Issues / Limitations
-1.Patients are temporary unlike doctors and are a run by run case.<br>
-2.Appointments are made on a FIFO system so if there is a emergency they must still wait in the queue.<br>
-3.If no compatible veterinarian is found for a patient, the appointment cannot be processed until a compatible veterinarian is available.<br>
-4.Veterinarian records depend on an external text file. Missing or incorrectly formatted files may prevent veterinarian information from loading correctly.<br>
+1. Patients are temporary, unlike doctors, and only exist for a single run.<br>
+2. Appointments are made on a FIFO system, so if there is an emergency, emergency patients must still wait in the queue.<br>
+3. If no compatible veterinarian is found for a patient, the appointment cannot be processed until a compatible veterinarian is available.<br>
+4. Veterinarian records depend on an external text file. Missing or incorrectly formatted files may prevent veterinarian information from loading correctly.<br>
 
 
 # 10. Future Enhancements
-In the future there are many enhancements we could make including but not limited to:
+In the future, there are many enhancements we could make, including but not limited to:
 - Payments<br>
 - Doctor ratings<br>
 - A waiting time for doctors with more accurate real world time slots instead of just days<br>
-- A ping to doctors alerting them of a appointment for them to know of a new appointment<br>
-- A unique ID for patients allowing for a easier search instead of a name searching system<br>
+- A notification alerting doctors of new appointments<br>
+- A unique ID for patients allowing for an easier search instead of searching by name<br>
 
 
 
 # 11. Team Credits
 *Member Name        |                                    Contributions*<br>
-**Caitlyn Ly**         |  Group Organization, Project Planning, UML Diagram, Veterinarian_Aid_BE, VetGUI, GenLL, Presentation<br>
-**Sara Craig**         |  Project Planning, Software Design, Veterinarian_Aid_BE, AppointmentQueue, README<br>
-**Jacob Gomez**        |  Initial Concept, Project Planning, Project Proposal, Patient_Info, Doctor_Info, Behavior, Species, Reason_For_Visit, Availability, AppointmentQueue<br>
-**Noah Gallaway**      |  Project Planning, Software Requirements, Veterinarian_Aid_BE, VetGUI, Presentation, README<br>
+**Caitlyn Ly**         |  Group Organization, Project Planning, UML Diagram, Veternarian_Aid_BE, VetGUI, GenLL, Presentation<br>
+**Sara Craig**         |  Project Planning, Software Design, Veternarian_Aid_BE, AppointmentQueue, README<br>
+**Jacob Gomez**        |  Initial Concept, Project Planning, Project Proposal, Patient_Info, Doctor_Info, Behavior, Species, reasonForVisit, Availability, AppointmentQueue<br>
+**Noah Gallaway**      |  Project Planning, Software Requirements, Veternarian_Aid_BE, VetGUI, Presentation, README<br>
 **Kyle Crow**          |  Part 1 Pre-Submission Revisions, Software Testing<br>
-**Vaibhav Kone**       |  Behavior, Species, Reason_For_Visit, Availability, Patient and Doctor Validation, File Handling, Backend Integration<br>
+**Vaibhav Kone**       |  Behavior, Species, reasonForVisit, Availability, Patient and Doctor Validation, File Handling, Backend Integration<br>
 **Afshine Keshwani**   |  Patient History Search, Appointment Cancellation, GUI and Backend Implementation, Error Handling, Input Validation, and Emergency Patient Prioritization<br>
 **Ethan Ngo**          |  Project Planning, VetGUI, Software Testing, Veternarian_Aid_BE, and AppointmentQueue<br>
 
