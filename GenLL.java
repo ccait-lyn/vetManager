@@ -52,12 +52,7 @@ public class GenLL<T> {
         return size;
     }
 
-    // get(): RETURNS THE VALUE (PATIENT) AT ANY GIVEN POSITION (0 = FIRST RECORD).
-    /*
-        Note: We may not need this method because the linked list is primarily used for storing patient and vet records. 
-                Something like this may be more useful in the Appointments functionality, where patients can check what number they are in line.
-                Check back on this later.
-    */
+    
     public T get(int index)
     {
         if (index < 0 || index >= size)
