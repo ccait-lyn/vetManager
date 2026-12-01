@@ -284,7 +284,7 @@ public class VetGUI {
 		confirmPanel.setBackground(APP_BG);
 		confirmPanel.add(backButtonP3);
 		confirmPanel.add(confirmButton);
-		screen3.add(confirmPanel, BorderLayout.SOUTH); // this code needs a back end to write to the file we open
+		screen3.add(confirmPanel, BorderLayout.SOUTH);
 
 		// SCREEN 4: Remove Patient
 		JPanel screen4 = new JPanel(new BorderLayout(15, 15));
@@ -350,7 +350,7 @@ public class VetGUI {
 		FindPanel.setBackground(APP_BG);
 		FindPanel.add(backButtonP4);
 		FindPanel.add(FindButton);
-		screen4.add(FindPanel, BorderLayout.SOUTH); // this code needs a backend or function to find it after getting the info from the person
+		screen4.add(FindPanel, BorderLayout.SOUTH); 
 
 		// SCREEN 5: Registered Appointments
 		JPanel screen5 = new JPanel(new BorderLayout(15, 15));
@@ -489,7 +489,7 @@ public class VetGUI {
 		searchButtonPanel.setBackground(APP_BG);
 		searchButtonPanel.add(backButtonP7);
 		searchButtonPanel.add(searchButton);
-		screen7.add(searchButtonPanel, BorderLayout.SOUTH); // searchButton still needs a listener that calls the backend search
+		screen7.add(searchButtonPanel, BorderLayout.SOUTH); 
 
 		//<----------------------- SCREEN 8: Adding New Doctor  ----------------------->
 		JPanel screen8 = new JPanel(new BorderLayout(15, 15));
@@ -521,8 +521,7 @@ public class VetGUI {
 		styleCheckBox(doctorSurgeon);
 		styleCheckBox(doctorDentist);
 		
-		//this is cool I learned you can actully allow multi select which works great for our enums! 
-		//normally you need to hold ctrl but with this helper method you only have to click once to toggel!
+		
 		//MULTI SELECT BOXES
 		enableMultiSelectOnClick(doctorSpeciesList);
 		enableMultiSelectOnClick(doctorBehaviorList);
@@ -830,7 +829,7 @@ public class VetGUI {
 			        processPatientButton.setEnabled(false);
 			    }
 		});
-		//processes and removes the first in the FIFO
+	
 		processPatientButton.addActionListener(e -> {
 
 		    String selectedDoctor =
@@ -906,7 +905,7 @@ public class VetGUI {
 
 		
 
-		// Adds the screens to the mainPanel so if you need to add more menus put them here.
+		
 		mainPanel.add(screen1, "Screen1");
 		mainPanel.add(screen2, "Screen2");
 		mainPanel.add(screen3, "Screen3");
@@ -918,7 +917,7 @@ public class VetGUI {
 		mainPanel.add(screen9, "Screen9");
 		mainPanel.add(screen10, "Screen10");
 
-		// These dont need to be tuched just a closing and opening of the panel.
+		
 		frame.add(mainPanel);
 		frame.setVisible(true);
 	}
