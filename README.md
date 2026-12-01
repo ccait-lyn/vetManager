@@ -17,7 +17,7 @@ Manages scheduling for a veterinary hospital. Adds and removes patient records a
 13. Design Changes from Part 1<br>
 14. References<br>
 
-# Project Title and Team Information
+# 1. Project Title and Team Information
 Project Title: Veterinary Scheduling and Processing System<br>
 Course: CSE 1325 - Object Oriented Programming<br>
 Group Number: 1<br>
@@ -26,7 +26,7 @@ Team Name: VETPET<br>
 Submission Date: (To be updated before submitting)<br>
 Team Members: Caitlyn Ly, Sara Craig, Afshine Keshwani, Ethan Ngo, Jacob Gomez, Kyle Crow, Noah Gallaway, Vaibhav Kone<br>
 
-# Project Overview
+# 2. Project Overview
 The Veterinary Scheduling and Processing System (VSPS) is a database management system that allows users to create patient records, schedule and remove appointments, assign patients to veterinarians, and add or remove veterinarians. The system allows veterinary receptionists to record and access patient information, appointment history, Insurance coverage, reasons for visits, and appointment availability. Once the information is recorded, the system will match the patient with a veterinarian based on their schedule, specialty, and other patient requirements. Emergency cases will by-pass needed information if immediate care is needed. The purpose of the VSPS is to provide a simple interface for veterinary receptionists to manage records ,coordinate appointments, and improve the efficiency of over all operations.<br>
 
 Main Java Concepts:<br>
@@ -41,7 +41,7 @@ Main Java Concepts:<br>
 9. Encapsulation: Uses private variables, getters, and setters to control access to patient and veterinarian information.
 10. Input Validation: Checks user input and provides appropriate feedback when required information is missing or invalid
 
-# Key Features / Core Functions
+# 3. Key Features / Core Functions
 Requirement     |           Function                 |                 Description<br>
 FR-1            |       View All Appointments()      |       Displays all currently stored in appointment queue.<br>
 FR-2            |       Register Patient()           |       Creates a new patient record and adds it to the appointment queue and the patient records.<br>
@@ -63,7 +63,7 @@ FR-6            |      Veternarian_Aid_BE.assignNextPatient  |     Process Patie
 FR-7            |       Veternarian_Aid_BE.removeAppointment()   |     Remove Appointment<br>
 FR-8            |      Veternarian_Aid_BE.getAppointmentRecords()          |     Patient Records<br>
 
-# Software Requirements
+# 4. Software Requirements
 Component             |              Requirement<br>
 Programming Language  |  Java<br>
 Java Development Kit  |  JDK 17<br>
@@ -86,7 +86,7 @@ GenLL                    |  Provides methods for storing patient records in link
 Veternarian_Aid_BE       |  Provides functions for the front end<br>
 VetGUI                   |  Provides the Swing interface for the completed application<br>
 
-# Getting Started / Installation and Operating Instructions
+# 5. Getting Started / Installation and Operating Instructions
 Step 1 - Extract the Project<br>
 1. Extract the attached ZIP file<br>
 2. Locate the src folder<br>
@@ -114,7 +114,7 @@ Step 4 - Run the Application<br>
 Step 5 - Verify Successful Execution<br>
 After launching the final application, confirm that the main GUI appears and that all the Veterinarian Aid functions are available.<br>
 
-How to Use the Software:<br>
+# 6. How to Use the Software
 This section explains how to use all major GUI functions.<br>
 
 1. View All Appointments (FR-1)<br>
@@ -143,7 +143,7 @@ Click on "Appointments", then "Remove Appointment". Enter the owner's name and t
 8. Search Patient Records (FR-8)<br>
 Click on "Patient Records". Enter the owner's name and the patient's name, then click "Search Records". All matching appointment records will be displayed. If no matching records are found, the system will notify the user. Select the "Back" button to return to the main menu.<br>
 
-# Final UML Diagram
+# 7. Final UML Diagram
 Final UML File: (attach UML diagram here)<br>
 
 Major Classes and Relationships:<br>
@@ -160,7 +160,7 @@ GenLL                    |  Provides methods for storing patient records in link
 Veternarian_Aid_BE       |  Provides functions for the front end<br>
 VetGUI                   |  Provides the Swing interface for the completed application<br>
 
-# Testing Checklist
+# 8. Testing Checklist
 Test ID/Requirement    |      Test Action      |        Expected Result          |      Actual Result / Status<br>
 TC-01 / FR-1	|Register two appointments and select View All Appointments.	|Both appointments are displayed. |	Both Show/Pass<br>
 TC-02 / FR-2	| Register a patient named Max with owner John Smith and valid patient information.	|Patient is added to the queue and patient records. |Added to queue and records/Pass<br>
@@ -185,14 +185,14 @@ Passed: 13<br>
 Failed: 1<br>
 Unresolved Issues: when attempting to find a doctor for a patient but no doctor works for them then the queue is frozen waiting for a new doctor to be hired to allow for the patient to get helped.<br>
 
-# Known Issues / Limitations
+# 9. Known Issues / Limitations
 1.Patients are temporary unlike doctors and are a run by run case.<br>
 2.Appointments are made on a FIFO system so if there is a emergency they must still wait in the queue.<br>
 3.If no compatible veterinarian is found for a patient, the appointment cannot be processed until a compatible veterinarian is available.<br>
 4.Veterinarian records depend on an external text file. Missing or incorrectly formatted files may prevent veterinarian information from loading correctly.<br>
 
 
-# Future Enhancements
+# 10. Future Enhancements
 In the future there are many enhancements we could make including but not limited to:
 payments.<br>
 doctor ratings.<br>
@@ -202,20 +202,18 @@ a unique ID for patients allowing for a easier search instead of a name searchin
 
 
 
-
-
-# Team Credits
+# 11. Team Credits
 Member Name        |                                    Contributions<br>
 Caitlyn Ly         |  Group Organization, Project Planning, UML Diagram, Veterinarian_Aid_BE, VetGUI, GenLL, Presentation<br>
 Sara Craig         |  Project Planning, Software Design, Veterinarian_Aid_BE, AppointmentQueue, README<br>
 Jacob Gomez        |  Initial Concept, Project Planning, Project Proposal, Patient_Info, Doctor_Info, Behavior, Species, Reason_For_Visit, Availability, AppointmentQueue<br>
 Noah Gallaway      |  Project Planning, Software Requirements, Veterinarian_Aid_BE, VetGUI, Presentation, README<br>
-Kyle Crow          |  Part 1 Pre-Submission Revisions<br>
+Kyle Crow          |  Part 1 Pre-Submission Revisions, Software Testing<br>
 Vaibhav Kone       |  Behavior, Species, Reason_For_Visit, Availability, Patient and Doctor Validation, File Handling, Backend Integration<br>
 Afshine Keshwani   |  Patient History Search, Appointment Cancellation, GUI and Backend Implementation, Error Handling, Input Validation, and Emergency Patient Prioritization<br>
-Ethan Ngo          |  Project Planning, VetGUI, Software Testing, veternarian aid BE and appointmentQueue <br>
+Ethan Ngo          |  Project Planning, VetGUI, Software Testing, Veternarian_Aid_BE, and AppointmentQueue<br>
 
-# Development Records
+## Development Records
 Stage / Date      |                        Work Completed                           |           Important Decisions / Integration<br>
 11/19/2026        |   Developed Patient and Doctor Info classes                     |  Created all needed functions and constructors<br>
 11/22/2026        |   Created Enumerators and Back End classes                      |  Connected all currently uploaded classes to the back end<br>
@@ -224,16 +222,21 @@ Stage / Date      |                        Work Completed                       
 11/28/2026        |   Added File Handling, README, and minor fixes                  |  Began to focus on bug testing / fixing and documentation<br>
 11/28/2026        |   Minor revisions to Back End, Queue, and GUI classes           |  More bug fixing / Polishing<br>
 11/29/2026        |   More information added to README, Doctor methods added to GUI |  Finalizing remaining requirements<br> 
+11/30/2026        |   Added emergency priority for queue, Process Next Appointment feature | Finalized version of Vet Manager
 
-# Bugs / Technical Problems Log
+## Bugs / Technical Problems Log
 Issue ID / Problem     |            Cause and Investigation             |     Solution / Verification<br>
 BUG-01                 |  "Confirm" button not connected to Back End    |  Added missing Action Listener<br>
 BUG-02                 |  "addPatient" does not add to patient history  |  Fixed GUI function name mismatch<br>
 
-# Design Changes from Part 1
+## Design Changes from Part 1
 Original Design                |              Final Implementation              |             Reason / Effect<br>
 "Surgery" Function             |  "Emergency" classification in patient record  |  Determines appointment queue priority<br>
 "Available Doctors" Function   |  getDoctorRecords() in Back End                |  Displays all currently employed doctors<br>
 
-# References
-(Write any external references used here!)<br>
+# 12. References
+[1] GeeksforGeeks, "UML Class Diagram," Oct. 21, 2026. [Online]. Available: https://www.geeksforgeeks.org/system-design/unified-modeling-language-uml-class-diagrams/. [Accessed: Nov. 30, 2026].<br>
+[2] Oracle, "Interface Set," Java Platform, Standard Edition 8 API Specification. [Online]. Available: https://docs.oracle.com/javase/8/docs/api/java/util/Set.html. [Accessed: Nov. 30, 2026].<br>
+[3] Oracle, "Class EnumSet," Java Platform, Standard Edition 8 API Specification. [Online]. Available: https://docs.oracle.com/javase/8/docs/api/java/util/EnumSet.html. [Accessed: Nov. 30, 2026].<br>
+[4] Oracle, "Class HashSet," Java Platform, Standard Edition 8 API Specification. [Online]. Available: https://docs.oracle.com/javase/8/docs/api/java/util/HashSet.html. [Accessed: Nov. 30, 2026]. <br>
+[5] Oracle, "Package java.awt," Java Platform, Standard Edition 8 API Specification. [Online]. Available: https://docs.oracle.com/javase/8/docs/api/java/awt/package-summary.html. [Accessed: Nov. 30, 2026]. <br>
