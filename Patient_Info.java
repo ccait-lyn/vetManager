@@ -157,7 +157,7 @@ public class Patient_Info {
 	
 ////METHODS
 
-	public boolean requiresTwoVets(){ //iff surgery or animal  is aggresive 2 vets will be required
+	public boolean requiresTwoVets(){
 		return (this.visitReason==reasonForVisit.SURGERY)|| (this.behavior == Behavior.Aggresive);
 	}
 
