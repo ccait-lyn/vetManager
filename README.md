@@ -212,7 +212,7 @@ Jacob Gomez        |  Initial Concept, Project Planning, Project Proposal, Patie
 Noah Gallaway      |  Project Planning, Software Requirements, Veterinarian_Aid_BE, VetGUI, Presentation, README<br>
 Kyle Crow          |  Part 1 Pre-Submission Revisions<br>
 Vaibhav Kone       |  Behavior, Species, Reason_For_Visit, Availability, Patient and Doctor Validation, File Handling, Backend Integration<br>
-Afshine Keshwani   |  Project Planning, Patient History Search, Appointment Cancellation, Appointment Queue Management, FIFO Appointment Processing, Backend Implementation, GUI Event Handling, Input Validation, Error Handling<br>
+Afshine Keshwani   |  Patient History Search, Appointment Cancellation, GUI and Backend Implementation, Error Handling, Input Validation, and Emergency Patient Prioritization<br>
 Ethan Ngo          |  Project Planning, VetGUI, Software Testing, veternarian aid BE and appointmentQueue <br>
 
 # Development Records
