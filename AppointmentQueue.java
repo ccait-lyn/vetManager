@@ -1,6 +1,4 @@
 //AppointmentQueue For Current Day 
-//EX: Monday: |First | Max <-Whiskers <- Remy  | Last|
-//Because we are not doing time or a queue for the week, it will work according to first to schedule.
 
 public class AppointmentQueue {
 
@@ -186,7 +184,7 @@ public void addToQueue(Patient_Info patient) {
 		while(current !=null){
 			System.out.println("Appointment #"+index++);
 			System.out.println(current.patient.toString());
-			System.out.println("______________________");//This formatting isnt tested and was only added for my visual sake, subject ot change
+			System.out.println("______________________");
 			current= current.next;
 		}
 	}
