@@ -27,19 +27,40 @@ public class AppointmentQueue {
     }
   //Queue and constructor
 
-  //METHOD: Add patient, will add to back of queue 
-    public void addToQueue(Patient_Info patient){
-        Node newNode= new Node(patient);
-        
-        if(isEmpty()){
-            head= newNode;
-            tail=newNode;
-        }else {
-            tail.next = newNode; 
-            tail= newNode; //node becomes new tail
+//METHOD: Add emergency patients before regular patients
+//Regular patients are added to the back of the queue
+public void addToQueue(Patient_Info patient) {
+    Node newNode = new Node(patient);
+
+    if (isEmpty()) {
+        head = newNode;
+        tail = newNode;
+    } else if (patient.isEmergency()) {
+        if (!head.patient.isEmergency()) {
+            newNode.next = head;
+            head = newNode;
+        } else {
+            Node current = head;
+
+            while (current.next != null &&
+                   current.next.patient.isEmergency()) {
+                current = current.next;
+            }
+
+            newNode.next = current.next;
+            current.next = newNode;
+
+            if (newNode.next == null) {
+                tail = newNode;
+            }
         }
-        size++;//increase current patients for day
+    } else {
+        tail.next = newNode;
+        tail = newNode;
     }
+
+    size++;
+}
 
     //METHOD: Remove patient from queue, when a patient has been handled, vetmanagers may remove them to indicate next patients turn
     public Patient_Info removeFromQueue()
