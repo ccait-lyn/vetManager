@@ -1,5 +1,5 @@
 public enum Behavior{
-	Aggresive, //Will need 2 vets to handle
+	Aggresive, 
 	Docile,
 	Submissive,
 	Territorial, //Will need a vet who can handle territorial animals
