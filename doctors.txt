@@ -2,4 +2,4 @@ Dr. Smith|DOG,CAT|Docile,Hyper|MONDAY,WEDNESDAY,FRIDAY|true|true|false|1
 Dr. Jones|BIRD,REPTILE,RODENT|Docile,Submissive|TUESDAY,THURSDAY|false|false|false|0
 Dr. Brown|DOG,CAT,OTHER|Aggresive,Territorial,Hyper|MONDAY,THURSDAY,SATURDAY|true|false|true|3
 Dr. Wilson|DOG,CAT|Docile,Hyper|MONDAY,FRIDAY|true|false|true|1
-Dr. Bright|DOG,CAT,BIRD,REPTILE|Aggresive,Docile,Submissive,Territorial,Hyper,Social|MONDAY,WEDNESDAY|true|true|true|1
+Dr. Bright|DOG,CAT,BIRD,REPTILE|Aggresive,Docile,Submissive,Territorial,Hyper,Social|MONDAY,WEDNESDAY|true|true|true|2
