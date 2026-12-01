@@ -84,7 +84,7 @@ public class Patient_Info {
 	
 ////SETTER
 
-	//I added settersfor name and such for possibly a patient info manager almost like a account, though a lot of data shouldnt change, I put the backend tools if needeeed
+	
     public void setOwnerName(String ownerName) {
         if (ownerName == null || ownerName.isBlank()) {
             throw new IllegalArgumentException(
