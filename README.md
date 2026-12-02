@@ -177,7 +177,7 @@ VetGUI                   |  Provides the Swing interface for the completed appli
 **TC-13 / FR-6**	|Attempt to find doctors for a patient with no compatible veterinarians.|	No compatible doctors are found and processing is prevented.|	This happens and a new doctor must be made/hired/Pass<br>
 **TC-14 / FR-8**	|Leave the patient name blank and select Search Records.|	Error message appears requesting the required information. |Error is printed/Pass<br>
 
-**Testing Results:**<br>
+## Testing Results<br>
 **Total Test Cases:** 14<br>
 **Executed:** 13<br>
 **Passed:** 12<br>
@@ -187,17 +187,16 @@ VetGUI                   |  Provides the Swing interface for the completed appli
 **Unresolved Issues:** When no doctor is compatible with the next patient, the queue is blocked until a compatible doctor is hired.<br>
 
 # 9. Known Issues / Limitations
-1. Patients are temporary, unlike doctors, and only exist for a single run.<br>
-2. Appointments are made on a FIFO system, so if there is an emergency, emergency patients must still wait in the queue.<br>
-3. If no compatible veterinarian is found for a patient, the appointment cannot be processed until a compatible veterinarian is available.<br>
-4. Veterinarian records depend on an external text file. Missing or incorrectly formatted files may prevent veterinarian information from loading correctly.<br>
+1. The current appointment queue is saved in a text file and loaded back up each time the user starts the program, so if the file is modified with incorrect formatting, there could be errors when loading that information.<br>
+2. If no compatible veterinarian is found for a patient, the appointment cannot be processed until a compatible veterinarian is available.<br>
+3. Veterinarian records depend on an external text file. Missing or incorrectly formatted files may prevent veterinarian information from loading correctly.<br>
 
 
 # 10. Future Enhancements
 In the future, there are many enhancements we could make, including but not limited to:
 - Payments<br>
 - Doctor ratings<br>
-- A waiting time for doctors with more accurate real world time slots instead of just days<br>
+- A waiting time for doctors with more accurate real-world time slots instead of just days<br>
 - A notification alerting doctors of new appointments<br>
 - A unique ID for patients allowing for an easier search instead of searching by name<br>
 
@@ -229,6 +228,7 @@ In the future, there are many enhancements we could make, including but not limi
 *Issue ID / Problem     |            Cause and Investigation             |     Solution / Verification*<br>
 **BUG-01**                 |  "Confirm" button not connected to Back End    |  Added missing Action Listener<br>
 **BUG-02**                 |  "addPatient" does not add to patient history  |  Fixed GUI function name mismatch<br>
+**BUG-03**                 |  Appointment queue incorrectly displayed records |   Fixed GUI disconnect with the queue backend display method 
 
 ## Design Changes from Part 1
 *Original Design                |              Final Implementation              |             Reason / Effect*<br>
